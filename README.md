@@ -1,2 +1,11 @@
 # inverted-pendulum-v2
 A continuation of the inverted pendulum project, focusing on data-driven system identification, modeling, and the development of a digital twin of the physical system.
+
+## Hardware planning
+
+- [GT2 32-tooth pulley](docs/hardware/gt2-32t-pulley.md) — pitch terminology, working dimensions, and motor-to-cart conversion.
+- [Cart–pendulum model derivation](docs/models/cart-pendulum.md) — pendulum, belt-driven cart, and their coupled dynamics.
+- [Model and observer checklist](docs/model-and-observer-checklist.md) — quantities to measure, experiments, uncertainty, and estimator design.
+- [System identification and controller development](docs/system-identification.md) — experiments, model validation, and controller comparison.
+- [Control architecture and 300 Hz target](docs/control-architecture.md) — Linux host, proposed torque interface, ODrive, and timing validation.
+- [Pendulum encoder: AMT213F-V](docs/hardware/amt213f-v.md) — specifications, Waveshare USB connection, angle conventions, and initial measurements.
