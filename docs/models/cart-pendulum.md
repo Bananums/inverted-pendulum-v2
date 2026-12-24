@@ -2,7 +2,8 @@
 
 Status: initial analytical model, with parameters to be measured or identified.
 The builder reports a GT2 pulley with 32 teeth. A 2 mm belt pitch is a working
-assumption to verify from the part specification; any reduction is unconfirmed.
+assumption to verify from the part specification. Direct mounting on a 5 mm
+motor shaft is confirmed by the builder, so the reduction ratio is `G=1`.
 
 The [pulley reference](../hardware/gt2-32t-pulley.md) records the working
 dimensions, GT2 naming clarification, and motor-feedback conversion.
@@ -110,7 +111,8 @@ its delay accounted for. Known mass/geometry help resolve parameter ratios.
 ## 2. Motor and belt-driven cart without pendulum
 
 Let `N` be pulley teeth, `p` belt pitch in metres per tooth, and
-`G = motor angular speed / pulley angular speed`. Direct drive has `G=1`.
+`G = motor angular speed / pulley angular speed`. This build uses direct drive,
+so `G=1`; the equations retain `G` to show how the conversion is derived.
 Use pitch radius, not the outside radius of the pulley:
 
 $$
@@ -120,8 +122,8 @@ $$
 
 Travel per motor revolution is `Np/G`. For the reported `N=32` and assumed
 `p=0.002 m`, belt travel is **64 mm per pulley revolution**, with pitch radius
-**10.186 mm** and pitch diameter **20.372 mm**. These also describe travel per
-motor revolution only for direct drive (`G=1`). Outside diameter is not needed
+**10.186 mm** and pitch diameter **20.372 mm**. The confirmed direct drive also
+gives **64 mm per motor revolution**. Outside diameter is not needed
 for this calculation. GT2 alone does not universally establish pitch; confirm
 the part specification. [Gates pitch families](https://www.gates.com/content/dam/gates/home/knowledge-center/resource-library/catalogs/poly-chain-gt-carbon-drive-design-manual-en.pdf)
 
