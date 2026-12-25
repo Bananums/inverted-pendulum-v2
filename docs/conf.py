@@ -12,6 +12,7 @@ extensions = [
     "myst_parser",
     "sphinx.ext.mathjax",
     "sphinxcontrib.mermaid",
+    "sphinx_design",                    # grids, e.g. image next to a table
 ]
 
 myst_enable_extensions = ["dollarmath", "amsmath", "colon_fence"]

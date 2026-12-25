@@ -105,3 +105,40 @@
 .sidebar-logo {
   width: 7rem;
 }
+
+/* Tables: start at the left, in line with the text (Furo centres them) */
+.table-wrapper {
+  padding-left: 0;
+}
+
+table.docutils {
+  margin-left: 0;
+}
+
+/* Table next to an image: same width in every section */
+.sd-container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sd-row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.sd-col:first-child {
+  padding-left: 0;
+}
+
+.sd-col table.docutils {
+  width: 100%;
+}
+
+/* Small screens: the image is below the table, so keep it a sensible size */
+@media (max-width: 767px) {
+  .sd-col img {
+    display: block;
+    margin: 0 auto;
+    max-width: 14rem;
+  }
+}

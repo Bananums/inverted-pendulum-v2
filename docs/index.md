@@ -7,6 +7,7 @@ Design, modelling and control of a pole-on-cart system.
 :numbered:
 
 chapters/01-introduction
-chapters/02-electrical
+chapters/02-hardware
+chapters/03-electrical
 chapters/99-misc
 ```

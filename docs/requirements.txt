@@ -4,3 +4,4 @@ myst-parser
 sphinxcontrib-mermaid
 sphinx-autobuild
 catppuccin[pygments]
+sphinx-design
