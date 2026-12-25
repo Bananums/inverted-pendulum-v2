@@ -24,9 +24,11 @@ html_theme = "furo"
 html_title = project
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]         # layout tweaks
+html_js_files = ["fullscreen.js", "sidebar.js"]  # page buttons
 
 # --- Catppuccin theme: Latte (light) and Macchiato (dark) ---
 html_theme_options = {
+    "top_of_page_buttons": [],          # hide the "view this page" icon
     "light_css_variables": catppuccin_css("latte"),
     "dark_css_variables": catppuccin_css("macchiato"),
 }
