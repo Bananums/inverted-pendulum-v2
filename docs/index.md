@@ -1,0 +1,12 @@
+# Inverted Pendulum v2
+
+Design, modelling and control of a pole-on-cart system.
+
+```{toctree}
+:maxdepth: 2
+:numbered:
+
+chapters/01-introduction
+chapters/02-electrical
+chapters/99-misc
+```

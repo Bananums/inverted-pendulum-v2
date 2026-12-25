@@ -25,3 +25,5 @@ rustc-ice-*.txt
 
 **/venv
 **/.venv
+docs/_build
+docs/__pycache__

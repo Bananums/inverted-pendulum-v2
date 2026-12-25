@@ -1,0 +1,6 @@
+sphinx
+furo
+myst-parser
+sphinxcontrib-mermaid
+sphinx-autobuild
+catppuccin[pygments]

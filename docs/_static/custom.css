@@ -1,0 +1,11 @@
+/* Layout tweaks on top of Furo */
+
+/* Keep the sidebar at the left edge (Furo pushes it towards the middle) */
+.sidebar-drawer {
+  width: 15em;
+}
+
+/* Centre the text in the space that is left */
+.main {
+  justify-content: center;
+}
