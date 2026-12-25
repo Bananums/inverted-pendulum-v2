@@ -26,12 +26,29 @@
   width: 1.25rem;
 }
 
-/* Menu button: stays at the top left whether the sidebar is open or hidden */
-.menu-button {
-  left: 0.75rem;
+/* Menu button: stays at the bottom left whether the sidebar is open or hidden */
+.menu-area {
+  align-items: flex-end;
+  bottom: 0;
+  display: flex;
+  left: 0;
+  padding: 0.75rem;
   position: fixed;
-  top: 0.75rem;
   z-index: 31; /* just above the sidebar (30) */
+}
+
+/* With a mouse: only show the button when pointing at the sidebar or left edge */
+@media (hover: hover) {
+  .menu-button {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .menu-area:hover .menu-button,
+  .menu-button:focus-visible,
+  body:has(.sidebar-drawer:hover) .menu-button {
+    opacity: 1;
+  }
 }
 
 .menu-button svg {
@@ -41,13 +58,18 @@
 
 /* Wide screens */
 @media (min-width: 63.01em) {
-  /* Make room for the menu button above the title */
-  .sidebar-brand {
-    margin-top: 2.25rem;
+  /* Keep a long chapter list from ending up behind the menu button */
+  .sidebar-scroll {
+    margin-bottom: 3rem;
   }
 
   .sidebar-hidden .sidebar-drawer {
     display: none;
+  }
+
+  /* Sidebar hidden: pointing anywhere along the left edge shows the button */
+  .sidebar-hidden .menu-area {
+    top: 0;
   }
 
   /* Give the sidebar's 15em to the text (46em is Furo's default) */
@@ -58,13 +80,13 @@
 
 /* Small screens already have Furo's own menu button */
 @media (max-width: 63em) {
-  .menu-button {
+  .menu-area {
     display: none;
   }
 }
 
 @media print {
-  .menu-button {
+  .menu-area {
     display: none;
   }
 }
