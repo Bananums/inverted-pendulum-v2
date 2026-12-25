@@ -90,3 +90,18 @@
     display: none;
   }
 }
+
+/* Footer: hide the loose "Made with Sphinx and Furo" text, keep the copyright */
+.bottom-of-page .left-details {
+  font-size: 0;
+}
+
+.bottom-of-page .left-details .copyright,
+.bottom-of-page .left-details .last-updated {
+  font-size: 0.8125rem;
+}
+
+/* Logo above the title */
+.sidebar-logo {
+  width: 7rem;
+}
