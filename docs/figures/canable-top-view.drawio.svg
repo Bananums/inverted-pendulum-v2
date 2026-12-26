@@ -1,0 +1,434 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: #ffffff; background-color: light-dark(#ffffff, #121212); color-scheme: light;" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="552px" height="728px" viewBox="0 0 552 728" content="&lt;mxfile&gt;&lt;diagram id=&quot;canable&quot; name=&quot;canable&quot;&gt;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&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <defs/>
+    <rect fill="#ffffff" width="100%" height="100%" x="0" y="0" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));"/>
+    <g>
+        <g data-cell-id="0">
+            <g data-cell-id="1">
+                <g data-cell-id="b1">
+                    <g>
+                        <rect x="1" y="0" width="420" height="28" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" font-weight="bold" text-anchor="start" font-size="16px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="3" y="21">
+                                CANable Pro v1.0, seen from above
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b2">
+                    <g>
+                        <rect x="1" y="60" width="200" height="616" rx="4" ry="4" fill="#273142" stroke="#111827" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(39, 49, 66), rgb(188, 197, 212)); stroke: light-dark(rgb(17, 24, 39), rgb(212, 218, 231));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b3">
+                    <g>
+                        <rect x="13" y="52" width="142" height="80" rx="2" ry="2" fill="#4ade80" stroke="#15803d" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(74, 222, 128), rgb(0, 112, 31)); stroke: light-dark(rgb(21, 128, 61), rgb(82, 174, 116));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b4">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="38" cy="90" rx="11" ry="11" fill="#d1d5db" stroke="#4b5563" pointer-events="all" style="fill: light-dark(rgb(209, 213, 219), rgb(52, 55, 60)); stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b5">
+                    <g>
+                        <path d="M 31 85 L 45 95" fill="none" stroke="#4b5563" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b6">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="84" cy="90" rx="11" ry="11" fill="#d1d5db" stroke="#4b5563" pointer-events="all" style="fill: light-dark(rgb(209, 213, 219), rgb(52, 55, 60)); stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b7">
+                    <g>
+                        <path d="M 77 85 L 91 95" fill="none" stroke="#4b5563" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b8">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="130" cy="90" rx="11" ry="11" fill="#d1d5db" stroke="#4b5563" pointer-events="all" style="fill: light-dark(rgb(209, 213, 219), rgb(52, 55, 60)); stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b9">
+                    <g>
+                        <path d="M 123 85 L 137 95" fill="none" stroke="#4b5563" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b10">
+                    <g>
+                        <rect x="23" y="135" width="30" height="20" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="14px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="38" y="151">
+                                G
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b11">
+                    <g>
+                        <rect x="69" y="135" width="30" height="20" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="14px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="84" y="151">
+                                H
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b12">
+                    <g>
+                        <rect x="115" y="135" width="30" height="20" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="14px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="130" y="151">
+                                L
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b13">
+                    <g>
+                        <rect x="169" y="68" width="26" height="54" rx="2" ry="2" fill="#ea580c" stroke="#7c2d12" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(234, 88, 12), rgb(242, 117, 51)); stroke: light-dark(rgb(124, 45, 18), rgb(240, 173, 149));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b14">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="182" cy="82" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b15">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="182" cy="108" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b16">
+                    <g>
+                        <rect x="167" y="122" width="30" height="14" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="10px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="182" y="133">
+                                J4
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b17">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="169" y="142" width="24" height="30" rx="2" ry="2" fill="#111111" stroke="#e5e7eb" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b18">
+                    <g>
+                        <rect x="159" y="172" width="42" height="14" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="10px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="180" y="183">
+                                R120
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b19">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="39" y="225" width="152" height="90" rx="2" ry="2" fill="#0b0f17" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(11, 15, 23), rgb(221, 225, 232)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                    <g>
+                        <g fill="#ffffff" font-family="Helvetica" text-anchor="middle" font-size="12px" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));">
+                            <text x="115" y="268">
+                                Isolation chip
+                            </text>
+                            <text x="115" y="282">
+                                ADM3053
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b20">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="23" y="360" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b21">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="32" cy="369" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b22">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="44" y="360" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b23">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="53" cy="369" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b24">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="65" y="360" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b25">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="74" cy="369" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b26">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="86" y="360" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b27">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="95" cy="369" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b28">
+                    <g>
+                        <rect x="65" y="395" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#ef4444" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(239, 68, 68), rgb(255, 116, 116));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b29">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="74" cy="404" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b30">
+                    <g>
+                        <rect x="86" y="395" width="18" height="18" rx="1" ry="1" fill="#111111" stroke="#ef4444" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(17, 17, 17), rgb(223, 223, 223)); stroke: light-dark(rgb(239, 68, 68), rgb(255, 116, 116));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b31">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="95" cy="404" rx="3.5" ry="3.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b32">
+                    <g>
+                        <rect x="15" y="394" width="48" height="20" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#e5e7eb" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="12px" style="fill: light-dark(rgb(229, 231, 235), rgb(36, 38, 41));">
+                            <text x="39" y="409">
+                                BOOT
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b33">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="41" y="445" width="84" height="84" rx="2" ry="2" fill="#0b0f17" stroke="#9ca3af" pointer-events="all" style="fill: light-dark(rgb(11, 15, 23), rgb(221, 225, 232)); stroke: light-dark(rgb(156, 163, 175), rgb(92, 98, 108));"/>
+                    </g>
+                    <g>
+                        <g fill="#ffffff" font-family="Helvetica" text-anchor="middle" font-size="12px" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));">
+                            <text x="83" y="492">
+                                STM32
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b34">
+                    <g>
+                        <rect x="37" y="620" width="90" height="66" rx="2" ry="2" fill="#d1d5db" stroke="#4b5563" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(209, 213, 219), rgb(52, 55, 60)); stroke: light-dark(rgb(75, 85, 99), rgb(157, 166, 178));"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" text-anchor="middle" font-size="13px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="82" y="658.5">
+                                USB
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b35">
+                    <g>
+                        <rect x="251" y="70" width="300" height="150" rx="4" ry="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(255, 247, 237), rgb(30, 23, 15)); stroke: light-dark(rgb(234, 88, 12), rgb(242, 117, 51));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b36">
+                    <g>
+                        <rect x="266" y="78" width="270" height="24" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#c2410c" font-family="Helvetica" font-weight="bold" text-anchor="start" font-size="14px" style="fill: light-dark(rgb(194, 65, 12), rgb(251, 140, 94));">
+                            <text x="268" y="96">
+                                120 Ω jumper (J4)
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b37">
+                    <g>
+                        <rect x="266" y="104" width="270" height="40" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="268" y="122">
+                                Put the jumper cap over BOTH pins.
+                            </text>
+                            <text x="268" y="136">
+                                Cap on = 120 Ω on. Cap off = 120 Ω off.
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b38">
+                    <g>
+                        <rect x="281" y="158" width="30" height="46" rx="2" ry="2" fill="#ea580c" stroke="#7c2d12" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(234, 88, 12), rgb(242, 117, 51)); stroke: light-dark(rgb(124, 45, 18), rgb(240, 173, 149));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b39">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="296" cy="170" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b40">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="296" cy="192" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b41">
+                    <g>
+                        <rect x="318" y="170" width="80" height="22" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#15803d" font-family="Helvetica" font-weight="bold" text-anchor="start" font-size="13px" style="fill: light-dark(rgb(21, 128, 61), rgb(82, 174, 116));">
+                            <text x="320" y="186.5">
+                                ON
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b42">
+                    <g transform="translate(0.5,0.5)">
+                        <rect x="403" y="158" width="26" height="46" rx="2" ry="2" fill="#ffffff" stroke="#6b7280" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(107, 114, 128), rgb(134, 140, 152));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b43">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="416" cy="170" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b44">
+                    <g transform="translate(0.5,0.5)">
+                        <ellipse cx="416" cy="192" rx="4.5" ry="4.5" fill="#fde68a" stroke="#92400e" pointer-events="all" style="fill: light-dark(rgb(253, 230, 138), rgb(61, 42, 0)); stroke: light-dark(rgb(146, 64, 14), rgb(228, 158, 115));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b45">
+                    <g>
+                        <rect x="438" y="170" width="80" height="22" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#6b7280" font-family="Helvetica" font-weight="bold" text-anchor="start" font-size="13px" style="fill: light-dark(rgb(107, 114, 128), rgb(134, 140, 152));">
+                            <text x="440" y="186.5">
+                                off
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b46">
+                    <g>
+                        <path d="M 251 95 L 207.24 95" fill="none" stroke="#ea580c" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(234, 88, 12), rgb(242, 117, 51));"/>
+                        <path d="M 199.24 95 L 207.24 91 L 207.24 99 Z" fill="#ea580c" stroke="#ea580c" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(234, 88, 12), rgb(242, 117, 51)); stroke: light-dark(rgb(234, 88, 12), rgb(242, 117, 51));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b47">
+                    <g>
+                        <rect x="291" y="242" width="260" height="60" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="293" y="270">
+                                CAN cable to the ODrive
+                            </text>
+                            <text x="293" y="284">
+                                G = GND, H = CAN_H, L = CAN_L
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b48">
+                    <g>
+                        <ellipse cx="269" cy="272" rx="12" ry="12" fill="#1f2937" stroke="#ffffff" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216)); stroke: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));"/>
+                    </g>
+                    <g>
+                        <g fill="#fff" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="13px" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));">
+                            <text x="269" y="277.5">
+                                4
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b49">
+                    <g>
+                        <path d="M 257 272 L 225 272 L 223.96 33.35 L 84 33.35 L 84 40.76" fill="none" stroke="#1f2937" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));"/>
+                        <path d="M 84 48.76 L 80 40.76 L 88 40.76 Z" fill="#1f2937" stroke="#1f2937" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216)); stroke: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b50">
+                    <g>
+                        <rect x="251" y="378" width="300" height="54" rx="4" ry="4" fill="#fef2f2" stroke="#ef4444" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(254, 242, 242), rgb(35, 25, 25)); stroke: light-dark(rgb(239, 68, 68), rgb(255, 116, 116));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b51">
+                    <g>
+                        <rect x="266" y="382" width="275" height="46" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="268" y="403">
+                                BOOT: leave without a jumper.
+                            </text>
+                            <text x="268" y="417">
+                                It is only for updating the firmware.
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b52">
+                    <g>
+                        <path d="M 251 404 L 117.24 404" fill="none" stroke="#ef4444" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(239, 68, 68), rgb(255, 116, 116));"/>
+                        <path d="M 109.24 404 L 117.24 400 L 117.24 408 Z" fill="#ef4444" stroke="#ef4444" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(239, 68, 68), rgb(255, 116, 116)); stroke: light-dark(rgb(239, 68, 68), rgb(255, 116, 116));"/>
+                    </g>
+                </g>
+                <g data-cell-id="b53">
+                    <g>
+                        <rect x="291" y="702" width="200" height="26" fill="none" stroke="none" pointer-events="all"/>
+                    </g>
+                    <g>
+                        <g fill="#1f2937" font-family="Helvetica" text-anchor="start" font-size="12px" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));">
+                            <text x="293" y="720">
+                                USB cable to the PC
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b54">
+                    <g>
+                        <ellipse cx="269" cy="715" rx="12" ry="12" fill="#1f2937" stroke="#ffffff" stroke-width="2" pointer-events="all" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216)); stroke: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));"/>
+                    </g>
+                    <g>
+                        <g fill="#fff" font-family="Helvetica" font-weight="bold" text-anchor="middle" font-size="13px" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));">
+                            <text x="269" y="720.5">
+                                8
+                            </text>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="b55">
+                    <g>
+                        <path d="M 257 715 L 82 715 L 82 699.24" fill="none" stroke="#1f2937" stroke-width="2" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));"/>
+                        <path d="M 82 691.24 L 86 699.24 L 78 699.24 Z" fill="#1f2937" stroke="#1f2937" stroke-width="2" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(31, 41, 55), rgb(196, 204, 216)); stroke: light-dark(rgb(31, 41, 55), rgb(196, 204, 216));"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -2,7 +2,140 @@
 
 ## Wiring diagram
 
-![Wiring diagram](../figures/wiring.drawio.svg)
+Each cable has a number, used in the instructions below. Click the diagram to see it
+full size.
+
+```{image} ../figures/wiring.drawio.svg
+:alt: Wiring diagram with numbered cables
+:width: 100%
+```
+
+## Connecting the cables
+
+You need a multimeter and a small screwdriver. The numbers match the diagram. The
+order does not matter, as long as everything is off.
+
+**Before you start**
+
+- Switch off the power supply and unplug all USB cables from the PC. Keep them off
+  until the first power-up below.
+- Match wires by the **label** printed next to each pin, not by position. The pin
+  order can differ between two connectors.
+- Tug each wire gently after tightening its screw. It should not move.
+
+**1. Brake resistor.** Connect its two wires to the two AUX terminals on the ODrive.
+Either way round works. It gets hot in use, so keep it away from plastic and wires.
+
+**2. Cart motor.** Connect the three motor wires to the ODrive terminals M0 A, B and C.
+Any order works, because the ODrive finds the direction during calibration. Do not
+use M1.
+
+**3. Motor encoder.** Connect the five wires to the M0 encoder pins on the ODrive.
+Two of the labels differ:
+
+| Encoder (AMT102-V) | ODrive M0 | Purpose |
+| --- | --- | --- |
+| 5V | 5V (not 3.3V) | Power |
+| G | GND | Ground |
+| A | A | Position |
+| B | B | Position |
+| X | Z | One pulse per turn |
+
+All four small switches on the encoder should be off. This gives 2048 pulses, or
+8192 counts, per turn.
+
+**4. CAN.** Connect CAN_H to CAN_H, CAN_L to CAN_L and GND to GND, between the CANable
+and the ODrive. The CANable's terminals are marked H, L and G. Then turn on the 120 Ω termination at both ends, as described
+in [CAN termination](#can-termination).
+
+**5. Pendulum encoder.** Set the switch on the Waveshare adapter to **5 V**. Connect
+the four wires:
+
+| Wire | Encoder (AMT213F-V) | Waveshare adapter |
+| --- | --- | --- |
+| Brown | 1 (+5 V) | TTL VCC |
+| Black | 4 (GND) | TTL GND (not RS485 GND) |
+| Blue | 3 (A) | RS485 A+ |
+| White | 2 (B) | RS485 B- |
+
+Leave encoder pins 5 (MODE) and 6 (MCLR) unconnected. They are only used by the
+manufacturer's programming tool.
+
+**6. Power.** Connect V- to DC- on the ODrive. Connect V+ through the fuse and the
+emergency stop to DC+. Check twice that plus goes to plus, since reversed power can
+destroy the ODrive.
+
+**7 and 8. USB for the Waveshare adapter and the CANable.** These go straight to the PC.
+
+**9. ODrive USB, for setup only.** Connect the ODrive to the PC **through the USB
+isolator**, never directly. Without it, the motor supply and the PC can share a ground
+path, which can damage both. Unplug it once the ODrive is set up.
+
+(can-termination)=
+## CAN termination
+
+A CAN bus needs a 120 Ω resistor between CAN_H and CAN_L at each end of the cable.
+Without them, signals reflect back along the cable and messages can be lost. The
+CANable and the ODrive are the two ends here, and both have the resistor built in. It
+only needs to be turned on.
+
+| Board | How to turn it on |
+| --- | --- |
+| CANable Pro v1.0 | Fit the jumper cap over both pins of header J4, next to the green terminal and the resistor marked R120 |
+| ODrive v3.6 | On switch SW1, move the left slider up to `CAN 120R`. Keep the right slider up at `RUN` |
+
+### Where to find them
+
+The boards are drawn from above. The numbers are the cable numbers from the wiring
+diagram. Click a drawing to see it full size.
+
+**ODrive v3.6.** Turn the board so the DC terminal is at the bottom.
+
+```{image} ../figures/odrive-top-view.drawio.svg
+:alt: ODrive v3.6 from above, with the terminals, pins and 120 ohm switch marked
+:width: 100%
+```
+
+**CANable Pro v1.0.** Turn the board so the green terminal is at the top.
+
+```{image} ../figures/canable-top-view.drawio.svg
+:alt: CANable Pro v1.0 from above, with the terminal and 120 ohm jumper marked
+:width: 70%
+```
+
+### Check it with a multimeter
+
+Turn the power off, unplug all USB cables, and leave
+the CAN cable connected. Measure the resistance between CAN_H and CAN_L:
+
+| Reading | Meaning |
+| --- | --- |
+| About 60 Ω | Correct: both resistors are on |
+| About 120 Ω | Only one resistor is on, or a CAN wire is loose |
+| Much higher, or no reading | Neither resistor is on |
+| Close to 0 Ω | CAN_H and CAN_L are shorted together |
+
+## First power-up
+
+**Pendulum encoder**
+
+1. Unplug the pendulum encoder from its cable.
+2. Plug the Waveshare adapter (cable 7) into the PC.
+3. Measure at the encoder plug: pin 1 should be about +5 V relative to pin 4. If it
+   is negative or above 5.5 V, do not connect the encoder.
+4. Unplug the adapter, connect the encoder, and plug the adapter in again.
+
+**ODrive**
+
+1. Disconnect the three motor wires (cable 2) and the ODrive USB (cable 9).
+2. Use the lab supply, set to 19.5 V with a current limit of about 0.5 A.
+3. Turn it on. If the current reaches the limit, turn it off and check the wiring.
+4. Measure between DC+ and DC- on the ODrive. It should be about 19.5 V.
+5. Connect the ODrive USB and check that `odrivetool` finds it without errors.
+6. Turn the power off before connecting the motor wires.
+
+Do not run the motor until the fuse and emergency stop are fitted and the ODrive's
+current limits and brake resistor are configured.
 
 ## Pendulum encoder wiring
 
