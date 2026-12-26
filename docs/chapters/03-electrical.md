@@ -1,6 +1,10 @@
 # Electrical
 
+## Wiring diagram
 
+![Wiring diagram](../figures/wiring.drawio.svg)
+
+## Pendulum encoder wiring
 
 [www.waveshare.com/catalog/product/view/id/3629/s/usb-to-rs232-485-ttl/category/37](https://www.waveshare.com/catalog/product/view/id/3629/s/usb-to-rs232-485-ttl/category/37/)
 
