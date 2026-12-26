@@ -142,3 +142,63 @@ table.docutils {
     max-width: 14rem;
   }
 }
+
+/* PC / ESP32 tabs: plain labels on a thin line (like Zensical), with an orange
+   highlight that slides to the selected one. Made for exactly two tabs. */
+.platform-toggle {
+  --tab-width: 5.5rem;
+}
+
+html .platform-toggle > .sd-tab-label {
+  border: none;
+  color: var(--color-foreground-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  padding: 0.5rem 0;
+  position: relative;
+  text-align: center;
+  transition: color 0.25s;
+  width: var(--tab-width);
+}
+
+html .platform-toggle > .sd-tab-label:hover {
+  color: var(--color-foreground-primary);
+}
+
+html .platform-toggle > input:checked + .sd-tab-label {
+  color: var(--color-background-primary);
+  font-weight: 600;
+}
+
+/* The highlight belongs to the first label and slides over to the second */
+.platform-toggle > .sd-tab-label:first-of-type::after {
+  background: var(--color-brand-primary);
+  border-radius: 0.5rem 0.5rem 0 0;
+  content: "";
+  inset: 0 0 -1px;
+  position: absolute;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1; /* behind the text */
+}
+
+.platform-toggle:has(> input:last-of-type:checked) > .sd-tab-label:first-of-type::after {
+  transform: translateX(100%);
+}
+
+/* Show which one is selected when using the keyboard */
+.platform-toggle > input:focus-visible + .sd-tab-label {
+  outline: 2px solid var(--color-brand-content);
+  outline-offset: -2px;
+}
+
+.platform-toggle > .sd-tab-content {
+  border-top: 1px solid var(--color-background-item);
+  box-shadow: none;
+  padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-toggle > .sd-tab-label:first-of-type::after {
+    transition: none;
+  }
+}

@@ -2,6 +2,14 @@
 
 ## Wiring diagram
 
+Choose what runs the controller:
+
+::::{tab-set}
+:class: platform-toggle
+
+:::{tab-item} PC
+:sync: pc
+
 Each cable has a number, used in the instructions below. Click the diagram to see it
 full size.
 
@@ -9,6 +17,18 @@ full size.
 :alt: Wiring diagram with numbered cables
 :width: 100%
 ```
+
+:::
+
+:::{tab-item} ESP32
+:sync: esp32
+
+**TODO:** add the wiring for the chosen board, the
+[Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/esp32-s3-rs485-can.htm). The
+instructions below are for the PC setup.
+
+:::
+::::
 
 ## Connecting the cables
 
