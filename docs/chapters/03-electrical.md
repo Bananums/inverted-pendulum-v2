@@ -23,9 +23,31 @@ full size.
 :::{tab-item} ESP32
 :sync: esp32
 
-**TODO:** add the wiring for the chosen board, the
+**Not tested yet.** This is the planned wiring for the
 [Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/esp32-s3-rs485-can.htm). The
-instructions below are for the PC setup.
+version with an external antenna, `-U`, is wired the same way. Click the diagram to see
+it full size.
+
+```{image} ../figures/wiring-esp32.drawio.svg
+:alt: Planned wiring diagram with the ESP32 board and numbered cables
+:width: 100%
+```
+
+The instructions further down are for the PC setup. Cables 1, 2, 3, 6 and 9 are the
+same here. These are different:
+
+| Cable | ESP32 setup |
+| --- | --- |
+| 4. CAN | CAN_H and CAN_L go to the ESP32 board. It has no CAN ground terminal, so the ODrive's CAN GND is left unconnected. Set the board's CAN jumper to 120R |
+| 5. Pendulum encoder | Blue and white go to RS485 A+ and B-. Brown and black go to 5V and GND on the ODrive's M1 encoder pins. Leave the RS485 jumper off 120R |
+| 7. USB | Powers the ESP32 board and connects it to the PC during development |
+| 8. 19.5 V, later | Replaces cable 7 when the code is finished. Connect it after the fuse but before the emergency stop |
+
+**Never connect cables 7 and 8 at the same time.** It can damage the board, and it joins
+the PC's ground to the motor side.
+
+**To be tested:** CAN and RS485 run without a ground wire here. Check for lost or invalid
+messages with the motor disabled before relying on it.
 
 :::
 ::::
@@ -43,7 +65,7 @@ order does not matter, as long as everything is off.
   order can differ between two connectors.
 - Tug each wire gently after tightening its screw. It should not move.
 
-**1. Brake resistor.** Connect its two wires to the two AUX terminals on the ODrive.
+**1. Brake resistor (2 Ω, 50 W).** Connect its two wires to the two AUX terminals on the ODrive.
 Either way round works. It gets hot in use, so keep it away from plastic and wires.
 
 **2. Cart motor.** Connect the three motor wires to the ODrive terminals M0 A, B and C.
