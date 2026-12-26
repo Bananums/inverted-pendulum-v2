@@ -19,7 +19,7 @@ Runs the cart motor using field-oriented control (FOC).
 | Peak current | 120 A per motor |
 | Continuous current | 40 A per motor (heatsink, still air) |
 | Motor outputs | 2, one used |
-| Connection to PC | CAN, through a CANable adapter |
+| Connection to PC | CAN, through an MKS CANable Pro adapter |
 | Documentation | [Getting started](https://docs.odriverobotics.com/v/0.5.6/getting-started.html) |
 | Specifications | [ODrive v3.6](https://docs.odriverobotics.com/v/0.5.6/specifications.html) |
 :::
@@ -29,6 +29,40 @@ Runs the cart motor using field-oriented control (FOC).
 
 ```{image} ../figures/motor-controller-odrive-3.6.png
 :alt: ODrive v3.6 motor controller
+:width: 100%
+```
+:::
+::::
+
+## Cart motor: Mitoot 5008 335KV
+
+Moves the cart through the belt and pulley.
+
+::::{grid} 1 1 2 2
+
+:::{grid-item}
+:columns: 12 12 8 8
+
+| Property | Value |
+| --- | --- |
+| Type | Brushless outrunner, three-phase |
+| Speed constant | 335 rpm/V |
+| Torque constant | About 0.0247 N·m/A (calculated as 8.27 / KV) |
+| Supply voltage | 2–6S LiPo (25.2 V maximum) |
+| Size | 58 × 32 mm |
+| Weight | About 145 g |
+| Shaft diameter | 4 mm, with a printed 4 mm to 5 mm coupler |
+| Pole pairs | 7 (14 rotor magnets) |
+| Maximum current | To be checked; planned ODrive limit 2.5 A |
+| Connected to | ODrive |
+| Product page | [Mitoot 5008](https://www.aliexpress.com/item/33027956173.html) |
+:::
+
+:::{grid-item}
+:columns: 12 12 4 4
+
+```{image} ../figures/motor-mitoot5008.png
+:alt: Mitoot 5008 335KV motor
 :width: 100%
 ```
 :::
@@ -94,14 +128,44 @@ Measures the pendulum angle.
 :::
 ::::
 
+## CAN adapter: MKS CANable Pro v1.0
+
+Connects the PC to the ODrive.
+
+::::{grid} 1 1 2 2
+
+:::{grid-item}
+:columns: 12 12 8 8
+
+| Property | Value |
+| --- | --- |
+| Type | USB to CAN, isolated |
+| Isolation | 2.5 kV RMS, signal and power (ADM3053) |
+| Microcontroller | STM32F072 |
+| CAN type | Classical CAN, up to 1 Mbit/s (no CAN FD) |
+| Termination | 120 Ω, enabled with a jumper |
+| CAN terminals | CAN_L, CAN_H and isolated GND |
+| Firmware | candleLight (appears as `can0` on Linux) |
+| Product page | [MKS CANable Pro](https://www.aliexpress.com/item/1005008096206934.html) |
+| Schematic | [Makerbase GitHub](https://github.com/makerbase-mks/CANable-MKS/tree/main/Hardware/MKS%20CANable%20Pro-V1.0) |
+:::
+
+:::{grid-item}
+:columns: 12 12 4 4
+
+```{image} ../figures/canable-pro-v1.0.png
+:alt: MKS CANable Pro v1.0 adapter
+:width: 100%
+```
+:::
+::::
+
 ## Other components
 
 | Component | Purpose | Part |
 | --- | --- | --- |
-| Cart motor | Moves the cart | To be added (5 mm shaft) |
 | Belt and pulley | Turns motor rotation into cart travel | GT2, 32 teeth |
-| Power supply | Powers the ODrive | To be decided |
+| Power supply | Powers the ODrive | 19.5 V, 65 W (planned); 350 W lab supply for validation |
 | Brake resistor | Absorbs energy when the cart brakes | To be decided |
-| CAN adapter | Connects the PC to the ODrive | CANable, version to be added |
 | RS-485 adapter | Connects the PC to the pendulum encoder | Waveshare USB to RS232/485/TTL |
 | PC | Runs the estimator and controller | Linux PC, model to be added |
