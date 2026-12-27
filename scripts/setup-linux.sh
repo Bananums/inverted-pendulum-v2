@@ -13,6 +13,9 @@ pendulum_encoder=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AB0OHKSV-if00-port0
 can=can0
 can_bitrate=250000    # must match the ODrive, which uses 250000 by default
 
+# Same name as CAMERA in apps/dashboard/server.py
+camera=/dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920_299536AF-video-index0
+
 odrive=/dev/serial/by-id/usb-ODrive_Robotics_ODrive_3.6_CDC_Interface_207B39565841-if00
 
 # --- Pendulum encoder: required ---
@@ -31,6 +34,14 @@ fi
 sudo ip link set "$can" down    # the bitrate can only be changed while it is down
 sudo ip link set "$can" up type can bitrate "$can_bitrate"
 echo "CAN adapter: ready, $can at $can_bitrate bit/s"
+
+# --- Camera: optional, only used by the dashboard ---
+if [[ -e "$camera" ]]; then
+    sudo chmod 666 "$camera"
+    echo "Camera: ready"
+else
+    echo "Camera: not connected. Only needed for the dashboard."
+fi
 
 # --- ODrive USB: optional, only used to configure the ODrive ---
 if [[ -e "$odrive" ]]; then

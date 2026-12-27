@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverted Pendulum</title>
+<style>
+  /* Catppuccin, as in the docs: Latte (light) and Macchiato (dark) */
+  :root { color-scheme: light dark; --bg: #eff1f5; --panel: #e6e9ef; --line: #ccd0da;
+          --text: #4c4f69; --muted: #6c6f85; --ok: #40a02b; --bad: #d20f39; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #24273a; --panel: #1e2030; --line: #363a4f;
+            --text: #cad3f5; --muted: #a5adcb; --ok: #a6da95; --bad: #ed8796; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--text);
+         font: 1rem/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 1rem; font-size: 1.4rem; }
+  main { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  section { border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; background: var(--panel); }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem .9rem; }
+  h2 { margin: 0; font-size: 1rem; }
+  .status { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  .view { display: grid; place-items: center; aspect-ratio: 16 / 9; border-top: 1px solid var(--line);
+          color: var(--muted); }
+  .view > * { grid-area: 1 / 1; }
+  img { width: 100%; height: 100%; object-fit: contain; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Inverted Pendulum</h1>
+<main>
+  <section>
+    <header><h2>Real pendulum</h2><span class="status" id="camera-status">Connecting</span></header>
+    <div class="view">
+      <span id="camera-message">Waiting for the camera</span>
+      <img id="camera" alt="Live camera view of the pendulum" hidden>
+    </div>
+  </section>
+  <section>
+    <header><h2>Digital twin</h2><span class="status">Not built yet</span></header>
+    <div class="view">The simulated pendulum will be shown here</div>
+  </section>
+</main>
+<script>
+  const image = document.getElementById("camera");
+  const message = document.getElementById("camera-message");
+  const label = document.getElementById("camera-status");
+  let live = false;
+
+  function show(isLive, statusText, messageText) {
+    // Hide the image when it is not live, so an old one is never mistaken for a new one.
+    if (isLive && !live) image.src = "/camera?" + Date.now();
+    if (!isLive && live) image.removeAttribute("src");
+    live = isLive;
+    image.hidden = !isLive;
+    message.textContent = messageText;
+    label.textContent = statusText;
+    label.className = "status " + (isLive ? "ok" : "bad");
+  }
+
+  async function update() {
+    try {
+      const reply = await fetch("/status", { signal: AbortSignal.timeout(2000) });
+      const { camera } = await reply.json();
+      if (!camera.problem) show(true, `Live, ${camera.fps.toFixed(0)} images/s`, "");
+      else show(false, "No picture", camera.problem);
+    } catch {
+      show(false, "No connection", "The server is not responding");
+    }
+    setTimeout(update, 1000);
+  }
+  update();
+</script>
+</body>
+</html>

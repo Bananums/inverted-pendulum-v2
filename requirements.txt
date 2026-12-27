@@ -11,3 +11,8 @@ sphinx-design
 # Odrive setup, locked to odrive version 3.6
 odrive==0.5.4
 ipython<9    # odrivetool 0.5.4 crashes with newer versions
+
+# Dashboard
+opencv-python-headless
+starlette
+uvicorn

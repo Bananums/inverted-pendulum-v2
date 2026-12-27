@@ -27,3 +27,16 @@ See [Machine setup](docs/chapters/04-machine-setup.md) for how the devices conne
 Run the odrive tool from the venv:
 
 venv/bin/odrivetool
+
+### Dashboard
+
+Run from venv, it defautls to using 0.0.0.0:8080
+
+./scripts/setup-linux.sh                      # gives access to the camera
+venv/bin/python apps/dashboard/server.py
+
+### Validate that the usb controllers are not sharing:
+
+lsusb -t
+
+The camera should have its own controller going directly to the cpu.
