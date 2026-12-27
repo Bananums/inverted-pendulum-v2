@@ -1,0 +1,7 @@
+# C++17 for all our code, with warnings on
+build --cxxopt=-std=c++17
+build --cxxopt=-Wall
+build --cxxopt=-Wextra
+
+# Show the details when a test fails
+test --test_output=errors

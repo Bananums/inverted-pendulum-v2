@@ -27,3 +27,6 @@ rustc-ice-*.txt
 **/.venv
 docs/_build
 docs/__pycache__
+
+# Bazel build output
+/bazel-*

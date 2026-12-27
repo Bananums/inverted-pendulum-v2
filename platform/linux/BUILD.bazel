@@ -1,0 +1,9 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# Moves bytes over a Linux serial port. Only the Linux apps may use it.
+cc_library(
+    name = "serial_port",
+    srcs = ["serial_port.cpp"],
+    hdrs = ["serial_port.hpp"],
+    visibility = ["//apps/linux:__pkg__"],
+)

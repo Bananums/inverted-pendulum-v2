@@ -1,0 +1,9 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# What the encoder's bytes mean. Used on every platform.
+cc_library(
+    name = "amt21",
+    srcs = ["amt21.cpp"],
+    hdrs = ["amt21.hpp"],
+    visibility = ["//visibility:public"],
+)

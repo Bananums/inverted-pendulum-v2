@@ -1,0 +1,25 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+cc_binary(
+    name = "read_encoder",
+    srcs = [
+        "encoder_port.hpp",
+        "read_encoder.cpp",
+    ],
+    deps = [
+        "//core/pendulum_encoder:amt21",
+        "//platform/linux:serial_port",
+    ],
+)
+
+cc_binary(
+    name = "encoder_timing",
+    srcs = [
+        "encoder_port.hpp",
+        "encoder_timing.cpp",
+    ],
+    deps = [
+        "//core/pendulum_encoder:amt21",
+        "//platform/linux:serial_port",
+    ],
+)

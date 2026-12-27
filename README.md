@@ -2,6 +2,10 @@
 
 A continuation of the inverted pendulum project, focusing on data-driven system identification, modeling, and the development of a digital twin of the physical system.
 
+## Machine setup
+
+See [Machine setup](docs/chapters/04-machine-setup.md) for how the devices connect to the Linux PC, and the encoder timing results.
+
 ## Hardware planning
 
 - [GT2 32-tooth pulley](docs/hardware/gt2-32t-pulley.md) — pitch terminology, working dimensions, and motor-to-cart conversion.
@@ -17,13 +21,3 @@ A continuation of the inverted pendulum project, focusing on data-driven system 
 2. Front page: a photo or video of the real pendulum, a short intro, and links to the chapters.
 3. Fonts: a different one for headings, or for everything.
 4. Headings and tables: for example, accent-coloured chapter titles and clearer table headers.
-
-### TODO encoder setup:
-
-Move this to the docs. The USB-RS485 converter's FTDI chip waits up to 16 ms before passing on short replies, which limits encoder reads to about 63 per second. Setting its latency timer to 1 ms gave about 800 per second, with the slowest of 5000 reads taking 2.0 ms.
-
-Run this after each boot or replug, since the setting resets. It also makes the port readable and writable:
-
-```bash
-./scripts/setup-encoder.sh
-```
