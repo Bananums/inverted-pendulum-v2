@@ -66,3 +66,5 @@ bazel run //apps/linux:encoder_timing
 ## CAN adapter
 
 To be added when the CANable is set up.
+
+The ODrive's firmware is covered in [its own page](90-odrive-firmware.md).

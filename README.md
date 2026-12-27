@@ -21,3 +21,9 @@ See [Machine setup](docs/chapters/04-machine-setup.md) for how the devices conne
 2. Front page: a photo or video of the real pendulum, a short intro, and links to the chapters.
 3. Fonts: a different one for headings, or for everything.
 4. Headings and tables: for example, accent-coloured chapter titles and clearer table headers.
+
+
+### Odrive tool
+Run the odrive tool from the venv:
+
+venv/bin/odrivetool
