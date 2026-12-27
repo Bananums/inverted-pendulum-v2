@@ -1,63 +1,73 @@
 # Machine setup
 
-How each device is connected to the Linux PC, and how fast and evenly it can be read.
+The controller runs on a Linux PC, which reads the pendulum angle and the motor position
+through two USB adapters. The control loop is planned to run at 200 Hz, so new readings from
+both must be available within each 5 ms cycle. This chapter describes how the adapters are
+set up, and tests whether they are fast and reliable enough for this.
 
 ## Pendulum encoder
 
-The PC can read the pendulum encoder at 200 Hz with time to spare. In 15,000 readings,
-the slowest took 2.02 ms of the 5 ms cycle, and none were lost or corrupted.
+The pendulum encoder is connected to the PC through a USB to RS485 adapter, and is read once
+in every cycle of the control loop. In a test with 15,000 readings, all replies arrived and
+none were corrupted. The slowest reading took 2.02 ms, which is within the 3 ms that the
+control loop allows for it.
 
 ### Connection
 
-The encoder is connected through the Waveshare USB to RS485 adapter. Two things need
-to be handled on the PC:
+The adapter is a Waveshare USB to RS232/485/TTL, which appears as a serial port on the PC.
+Linux numbers serial ports in the order they are found, so a name such as `/dev/ttyUSB0` can
+belong to another device after a restart. The programs therefore use the adapter's name under
+`/dev/serial/by-id/`, which contains its serial number and always stays the same.
 
-- **Port name:** Linux numbers serial ports in the order they appear, so `/dev/ttyUSB0`
-  may become another device when more adapters are connected. The programs use the name
-  under `/dev/serial/by-id/` instead, which contains the adapter's serial number.
-- **Access:** Normal users cannot open the port by default. `scripts/setup-linux.sh`
-  allows it, and must be run after each boot or when the adapter has been unplugged.
-  A udev rule would make this permanent, but the script is used because it is simpler.
+By default, a normal user is not allowed to open the serial port. The script
+`scripts/setup-linux.sh` gives access to it, and must be run after each boot and each time
+the adapter has been unplugged. A udev rule would make the access permanent, but the script
+is used because it is simpler.
 
-### Read timing
+### Reading the angle
 
-To get the angle, the PC sends one byte and the encoder answers with two. At 115200 baud,
-this takes about 0.27 ms on the wire. The rest of the read time comes from USB and the
-adapter.
+The encoder only answers when the PC asks for a reading. The PC sends one byte, and the
+encoder replies with two bytes that contain the angle and two check bits. The check bits are
+used to detect corrupted replies. At 115200 baud, the three bytes take about 0.27 ms to send,
+so most of the time for a reading is spent in the USB connection and the adapter.
 
-**The adapter is the bottleneck.** Its FTDI chip, by default, waits up to 16 ms for more data before
-passing on a short reply. Reducing this to 1 ms makes reading more than ten times faster:
+The adapter has the largest effect. By default, its FTDI chip waits up to 16 ms for more data
+before it passes on a short reply, which is longer than three whole cycles of the control
+loop. The programs therefore turn on low latency mode when they open the port, which reduces
+the wait to 1 ms. The table shows how many readings per second this gives when the encoder is
+read continuously.
 
 | Adapter wait | Readings per second |
 | --- | --- |
 | 16 ms (default) | About 63 |
-| 1 ms | About 800 |
+| 1 ms (low latency mode) | About 800 |
 
-The programs request the short wait, called low latency mode, each time they open
-the port.
+### Read timing
 
-**The loop runs at 200 Hz.** This gives 5 ms per cycle. The loop waits at most 3 ms for
-the encoder, and then counts the reading as missed.
+The encoder was read at 200 Hz, in the same way as in the control loop. Each cycle starts at
+a fixed time and waits at most 3 ms for the reply. If the reply has not arrived by then, the
+reading counts as missed, so that a slow reading does not delay the rest of the cycle. The
+test was done first with the PC idle, and then with half of its CPU cores busy.
 
-The loop was tested with the real encoder, first with the PC idle and
-then with half of its CPU cores busy:
+| | Target | Idle | Busy |
+| --- | --- | --- | --- |
+| Readings | | 10,000 | 5,000 |
+| Median read time | | 1.17 ms | 1.12 ms |
+| 99% of readings within | | 1.97 ms | 1.95 ms |
+| Slowest reading | 3 ms | 2.02 ms | 2.02 ms |
+| Latest start of a cycle | | 0.07 ms late | 0.06 ms late |
+| Missed readings | 0 | 0 | 0 |
+| Corrupt replies | 0 | 0 | 0 |
 
-| | Idle | Busy |
-| --- | --- | --- |
-| Readings | 10,000 | 5,000 |
-| Median read time | 1.17 ms | 1.12 ms |
-| 99% of readings within | 1.97 ms | 1.95 ms |
-| Slowest reading | 2.02 ms | 2.02 ms |
-| Latest start of a cycle | 0.07 ms late | 0.06 ms late |
-| Missed readings | 0 | 0 |
-| Corrupt replies | 0 | 0 |
+The results are nearly the same in both cases, which shows that other work on the PC has
+little effect on the readings. The encoder was always read within 2.08 ms of the start of the
+cycle. This leaves about 2.9 ms for calculating and sending the motor torque.
 
-The load made no visible difference. With the encoder read at most 2.08 ms into the
-cycle, about 2.9 ms remains for calculating and sending the motor torque.
+The two tests lasted 75 seconds in total, so they do not prove that a slow reading can never
+happen. The CAN adapter and the camera were not in use, and the test is therefore repeated
+with [all devices](#all-devices-together) at the end of this chapter.
 
-The test lasted 75 seconds in total. It does not prove that a slow reading can never
-happen. The test is repeated with [all devices in use](#all-devices-together)
-at the end of this chapter.
+The test can be repeated with:
 
 ```bash
 bazel run //apps/linux:encoder_timing
@@ -98,9 +108,8 @@ message depends on what it is used for, from the odrive [can protocol](https://d
 | `0x017` | Supply voltage and current | 20 ms | Monitoring |
 | `0x001` | State and errors | 20 ms | Monitoring |
 
-The control loop needs a new position every 5 ms. The position is sent more often than that
-because the PC and the ODrive have separate clocks. With an interval of 5 ms, some cycles
-could be left without a new position. With 2 ms, there is always a recent one.
+The motor position is sent more often than the control loop needs it. The reason is
+explained in [Timing of the control loop](#timing-of-the-control-loop).
 
 Two of the messages contain the motor position, but only `0x00a` can always be used. In
 firmware 0.5.6, `0x009` stays at zero until the motor has been controlled for the first time
@@ -152,3 +161,49 @@ running.
 
 The motor was not running in any of these tests. A running motor can disturb the signals in
 nearby cables, so the tests must be repeated once the motor is in use.
+
+## Timing of the control loop
+
+The tests above use three time limits: a cycle of 5 ms, a wait of at most 3 ms for the
+pendulum encoder, and a motor position every 2 ms. This section explains how they were chosen
+and how they fit together. The control loop is not built yet, so this is the plan for it.
+
+Each cycle consists of these steps:
+
+| Time in the cycle | Step |
+| --- | --- |
+| 0 ms | Ask the pendulum encoder for a reading |
+| 3 ms at the latest | Receive the reply, or count the reading as missed |
+| Right after | Take the newest motor position that has arrived |
+| Right after | Calculate the motor torque and send it to the ODrive |
+| 5 ms | Start the next cycle |
+
+### Cycle time
+
+A cycle of 5 ms gives a control loop at 200 Hz. A shorter cycle would let the controller react
+sooner, but would leave less time for a slow reading and for the calculation. The tests show
+that both sensors can be read at this rate with time to spare. Whether it is fast enough to
+balance the pendulum must be confirmed in simulation and on the real system.
+
+### Pendulum encoder
+
+The control loop stands still while it waits for the pendulum encoder, so this wait uses time
+from the cycle. The limit of 3 ms is above the slowest reading in the tests, which took
+2.45 ms, and leaves at least 2 ms for the rest of the cycle. A lower limit would reject
+readings that are only a little slow, while a higher limit would leave less time for
+calculating and sending the torque.
+
+### Motor position
+
+The control loop does not wait for the motor position. The ODrive sends it by itself, and the
+loop takes the newest one that has arrived. The interval therefore uses no time from the
+cycle, but decides how old the position can be.
+
+The PC and the ODrive have separate clocks, so their timing slowly drifts apart. If the
+position was also sent every 5 ms, some cycles would be left without a new one. With an
+interval of 2 ms, there is a new position in every cycle, and it is at most about 3 ms old.
+Sending it less often would give older positions without freeing any time in the cycle.
+
+The motor position is taken after the pendulum encoder has replied. The two readings are then
+as close to each other in time as possible, which makes it easier to estimate how the cart and
+the pendulum move together.
