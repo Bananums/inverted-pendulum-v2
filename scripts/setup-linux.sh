@@ -11,7 +11,7 @@ set -euo pipefail
 pendulum_encoder=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AB0OHKSV-if00-port0
 
 can=can0
-can_bitrate=250000    # must match the ODrive, which uses 250000 by default
+can_bitrate=1000000    # same as baud_rate in tools/odrive/configure.py
 
 # Same name as CAMERA in apps/dashboard/server.py
 camera=/dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920_299536AF-video-index0

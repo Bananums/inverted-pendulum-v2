@@ -1,0 +1,10 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# What the ODrive's CAN messages mean. Used on every platform.
+cc_library(
+    name = "odrive_can",
+    srcs = ["odrive_can.cpp"],
+    hdrs = ["odrive_can.hpp"],
+    visibility = ["//visibility:public"],
+    deps = ["//core/can:can_frame"],
+)

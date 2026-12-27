@@ -23,3 +23,23 @@ cc_binary(
         "//platform/linux:serial_port",
     ],
 )
+
+cc_binary(
+    name = "read_motor",
+    srcs = ["read_motor.cpp"],
+    deps = [
+        "//core/can:can_frame",
+        "//core/odrive:odrive_can",
+        "//platform/linux:can_socket",
+    ],
+)
+
+cc_binary(
+    name = "can_timing",
+    srcs = ["can_timing.cpp"],
+    deps = [
+        "//core/can:can_frame",
+        "//core/odrive:odrive_can",
+        "//platform/linux:can_socket",
+    ],
+)

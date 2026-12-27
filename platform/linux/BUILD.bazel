@@ -7,3 +7,12 @@ cc_library(
     hdrs = ["serial_port.hpp"],
     visibility = ["//apps/linux:__pkg__"],
 )
+
+# Moves CAN messages through Linux's SocketCAN. Only the Linux apps may use it.
+cc_library(
+    name = "can_socket",
+    srcs = ["can_socket.cpp"],
+    hdrs = ["can_socket.hpp"],
+    visibility = ["//apps/linux:__pkg__"],
+    deps = ["//core/can:can_frame"],
+)

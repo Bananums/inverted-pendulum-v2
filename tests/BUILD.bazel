@@ -5,3 +5,9 @@ cc_test(
     srcs = ["test_amt21.cpp"],
     deps = ["//core/pendulum_encoder:amt21"],
 )
+
+cc_test(
+    name = "test_odrive_can",
+    srcs = ["test_odrive_can.cpp"],
+    deps = ["//core/odrive:odrive_can"],
+)

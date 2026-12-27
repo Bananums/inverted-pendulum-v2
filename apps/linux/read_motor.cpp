@@ -1,0 +1,44 @@
+// Prints the motor position ten times per second. Stop with Ctrl+C.
+//
+// Usage: read_motor
+
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <exception>
+
+#include "core/can/can_frame.hpp"
+#include "core/odrive/odrive_can.hpp"
+#include "platform/linux/can_socket.hpp"
+
+constexpr std::uint32_t kMotorNode = 0;  // M0 on the ODrive
+
+int main() {
+    using Clock = std::chrono::steady_clock;
+    try {
+        CanSocket can("can0");
+        auto next_print = Clock::now();
+        while (true) {
+            // Linux only: wait for the next message.
+            CanFrame frame;
+            if (!can.read(frame, 1000)) {
+                std::printf("no messages\n");
+                std::fflush(stdout);
+                continue;
+            }
+
+            // Shared code: work out what it means. Other messages are skipped.
+            const auto counts = odrive::decode_encoder_count(frame, kMotorNode);
+            if (!counts) continue;
+
+            // The position arrives every 2 ms, which is too fast to read.
+            if (Clock::now() < next_print) continue;
+            next_print = Clock::now() + std::chrono::milliseconds(100);
+            std::printf("counts %7d   turns %8.3f\n", *counts, odrive::counts_to_turns(*counts));
+            std::fflush(stdout);
+        }
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "error: %s\n", error.what());
+        return 1;
+    }
+}
