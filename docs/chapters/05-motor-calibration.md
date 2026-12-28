@@ -3,7 +3,7 @@
 The controller balances the pendulum by commanding a motor torque. The ODrive can only turn
 such a command into the right current if it knows the electrical properties of the motor, and
 how the motor encoder is positioned relative to the magnets. This chapter describes how both
-were measured, and what remains before the belt can be connected.
+were measured, and how the motor was tested before the belt is connected.
 
 The calibration only describes the motor itself. How the cart and the pendulum respond to a
 force, such as their mass and friction, is measured later in a separate system
@@ -20,16 +20,17 @@ The ODrive needs some values that it cannot measure by itself. They are set in
 | Setting | Value | Reason |
 | --- | --- | --- |
 | Pole pairs | 7 | The motor has 14 magnets |
-| Torque constant | 8.27 / 335 = 0.0247 Nm/A | Calculated from the motor's 335 KV rating |
+| Torque constant | 0.0268 Nm/A | Measured, see [Torque constant](06-system-identification.md#torque-constant) |
 | Current limit | 2.5 A | Keeps the torque low during the first tests |
 | Calibration current | 2.5 A | Same as the current limit |
 | Encoder resolution | 8192 counts per turn | AMT102-V |
 | Brake resistor | 2 ohm | Takes up the energy when the motor slows down |
 
 The torque constant gives the relation between current and torque. At the limit of 2.5 A, the
-motor gives about 0.062 Nm, which will be a force of about 6 N on the cart through the
-pulley. The torque constant is calculated and not measured, so the actual torque can be
-somewhat different.
+motor gives about 0.067 Nm, which will be a force of about 6.6 N on the cart through the
+pulley. During the calibration and the tests in this chapter, the torque constant was set to
+0.0247 Nm/A, which is calculated from the motor's 335 KV rating. It was replaced when the
+measured value was ready.
 
 ## Motor windings
 
@@ -178,13 +179,14 @@ therefore set to average the readings over about 12 ms. This only affects the re
 and not how the motor is controlled.
 
 The test does not show how much torque the motor gives, since the ODrive only measures current.
-The torque constant must be measured separately to know this.
+The torque constant is therefore measured separately, in
+[System identification](06-system-identification.md#torque-constant).
 
 ### Smallest torque that moves the motor
 
 A current of 0.2 A did not turn the motor, 0.3 A turned it in only one direction, and 0.4 A
 turned it in both. The motor without the belt therefore needs about 0.3 to 0.4 A to start,
-which is about 0.007 to 0.010 Nm. The value probably depends on the position of the shaft,
+which is about 0.008 to 0.011 Nm. The value probably depends on the position of the shaft,
 since the magnets hold it more strongly in some positions than in others.
 
 This matters for the controller, because smaller corrections than this may not move the cart.
@@ -216,10 +218,11 @@ The test can be repeated with:
 venv/bin/python tools/odrive/test_watchdog.py
 ```
 
-## Remaining tests
+## Emergency stop test
 
-The motor follows torque commands, but one safety test remains before the belt is connected:
+The mains button on the power supply is used as the emergency stop. It was tested by pressing it
+while the motor was turning at 1 turn per second. The motor lost power and stopped, so the test
+passed.
 
-| Test | What it must show |
-| --- | --- |
-| Emergency stop | The motor loses power while it is turning |
+After an emergency stop, the ODrive has restarted. `scripts/setup-linux.sh` and the index search
+must therefore be run again before the motor can be used.

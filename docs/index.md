@@ -11,6 +11,7 @@ chapters/02-hardware
 chapters/03-electrical
 chapters/04-machine-setup
 chapters/05-motor-calibration
+chapters/06-system-identification
 chapters/90-odrive-firmware
 chapters/99-misc
 ```

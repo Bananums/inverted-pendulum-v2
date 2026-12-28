@@ -19,7 +19,9 @@ odrv.config.enable_brake_resistor = True
 
 # Cart motor: Mitoot 5008, 335 KV
 axis.motor.config.pole_pairs = 7  # 14 magnets
-axis.motor.config.torque_constant = 8.27 / 335  # Nm per ampere, from the KV value
+# Measured with measure_motor.py. The KV value gives 8.27 / 335 = 0.0247.
+# To be checked against the force on the cart, and updated if needed.
+axis.motor.config.torque_constant = 0.0268  # Nm per ampere
 axis.motor.config.current_lim = 2.5  # ampere
 axis.motor.config.calibration_current = 2.5  # ampere
 
