@@ -3,6 +3,7 @@
 #include <cerrno>
 #include <chrono>
 #include <system_error>
+#include <thread>
 
 #include <fcntl.h>
 #include <linux/serial.h>
@@ -50,7 +51,12 @@ bool SerialPort::set_low_latency() {
 
     // Read it back, since a driver may ignore the request.
     if (ioctl(fd_, TIOCGSERIAL, &settings) != 0) return false;
-    return (settings.flags & ASYNC_LOW_LATENCY) != 0;
+    if ((settings.flags & ASYNC_LOW_LATENCY) == 0) return false;
+
+    // An FTDI adapter holds back all data for up to 256 ms after the change, until its 8-bit
+    // timer has run all the way round. Replies in that time would arrive too late.
+    std::this_thread::sleep_for(std::chrono::milliseconds(300));
+    return true;
 }
 
 void SerialPort::discard_input() {

@@ -34,7 +34,8 @@ so most of the time for a reading is spent in the USB connection and the adapter
 The adapter has the largest effect. By default, its FTDI chip waits up to 16 ms for more data
 before it passes on a short reply, which is longer than three whole cycles of the control
 loop. The programs therefore turn on low latency mode when they open the port, which reduces
-the wait to 1 ms. The table shows how many readings per second this gives when the encoder is
+the wait to 1 ms. The adapter needs about 0.26 seconds before the new setting works, so the
+programs wait 0.3 seconds before the first reading. The table shows how many readings per second this gives when the encoder is
 read continuously.
 
 | Adapter wait | Readings per second |

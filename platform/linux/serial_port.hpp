@@ -15,6 +15,7 @@ public:
 
     // Asks the USB adapter to pass bytes on at once instead of collecting them first.
     // An FTDI adapter otherwise waits up to 16 ms. Returns false if not supported.
+    // Takes 0.3 seconds, so call it before the control loop starts.
     bool set_low_latency();
 
     // Throws away received bytes that have not been read yet.
