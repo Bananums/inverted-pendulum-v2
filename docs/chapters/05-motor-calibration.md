@@ -1,0 +1,164 @@
+# Motor calibration
+
+The controller balances the pendulum by commanding a motor torque. The ODrive can only turn
+such a command into the right current if it knows the electrical properties of the motor, and
+how the motor encoder is positioned relative to the magnets. This chapter describes how both
+were measured, and what remains before the belt can be connected.
+
+The calibration only describes the motor itself. How the cart and the pendulum respond to a
+force, such as their mass and friction, is measured later in a separate system
+identification. That work depends on this one, because the torque must be known before the
+response to it can be measured.
+
+The belt was disconnected during the whole calibration, so that the shaft could turn freely.
+
+## Settings
+
+The ODrive needs some values that it cannot measure by itself. They are set in
+`tools/odrive/configure.py` and stored on the ODrive.
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| Pole pairs | 7 | The motor has 14 magnets |
+| Torque constant | 8.27 / 335 = 0.0247 Nm/A | Calculated from the motor's 335 KV rating |
+| Current limit | 2.5 A | Keeps the torque low during the first tests |
+| Calibration current | 2.5 A | Same as the current limit |
+| Encoder resolution | 8192 counts per turn | AMT102-V |
+| Brake resistor | 2 ohm | Takes up the energy when the motor slows down |
+
+The torque constant gives the relation between current and torque. At the limit of 2.5 A, the
+motor gives about 0.062 Nm, which will be a force of about 6 N on the cart through the
+pulley. The torque constant is calculated and not measured, so the actual torque can be
+somewhat different.
+
+## Motor windings
+
+The ODrive controls the current by adjusting the voltage over the windings. To do this
+accurately, it needs their resistance and inductance. It measures both by sending current
+through the motor while it stands still, which is heard as a beep.
+
+The measurement was done 10 times in a row, to see how much it varies.
+
+| Measurement | Resistance | Inductance |
+| --- | --- | --- |
+| 1 | 0.1370 ohm | 30.38 µH |
+| 2 | 0.1370 ohm | 30.38 µH |
+| 3 | 0.1369 ohm | 30.38 µH |
+| 4 | 0.1369 ohm | 30.36 µH |
+| 5 | 0.1371 ohm | 30.37 µH |
+| 6 | 0.1372 ohm | 30.37 µH |
+| 7 | 0.1372 ohm | 30.35 µH |
+| 8 | 0.1371 ohm | 30.35 µH |
+| 9 | 0.1370 ohm | 30.34 µH |
+| 10 | 0.1371 ohm | 30.34 µH |
+| **Average** | **0.1371 ohm** | **30.36 µH** |
+| **Standard deviation** | **0.0001 ohm (0.07%)** | **0.015 µH (0.05%)** |
+
+The 10 measurements are nearly identical, and the resistance does not rise from the first to
+the last, so the measurement itself did not heat the windings noticeably. Two single
+measurements done earlier gave about 0.128 ohm, which is 7% lower. The cause of this
+difference is not known. It can be the temperature of the windings, the position of the shaft,
+or the connection between the motor and the ODrive.
+
+The averages are set in `tools/odrive/configure.py` and saved on the ODrive, so the windings
+do not have to be measured at every startup. The resistance changes with temperature, by about
+0.4% per °C, but this has little effect on the torque. The ODrive measures the actual current
+and adjusts the voltage until it is correct, and only uses the saved values to tune this
+control.
+
+The low resistance means that 2.5 A only needs about 0.3 V when the motor stands still. The
+supply voltage is 19.6 V, so there is plenty left for when the motor turns.
+
+The 10 measurements can be repeated with the command below, which does not save anything:
+
+```bash
+venv/bin/python tools/odrive/measure_windings.py
+```
+
+## Motor encoder
+
+To give torque, the current must be placed correctly relative to the magnets on the rotor.
+The ODrive uses the motor encoder for this, and must know the offset between the encoder's
+zero and the magnets. With a wrong offset, the motor would give less torque, or turn the wrong
+way.
+
+### Encoder offset
+
+The ODrive finds the offset by turning the motor slowly with a rotating magnetic field, which
+the rotor follows. The motor turns a little more than one turn one way and then back, while
+the ODrive compares the encoder with the position of the field.
+
+This also tests the settings. The ODrive reports an error if the distance measured by the
+encoder differs by more than 2% from what the number of pole pairs and the encoder resolution
+should give. No errors were reported, which confirms that the two settings fit together. The
+encoder was also found to count in the same direction as the motor's own positive direction.
+
+### Index pulse
+
+The motor encoder only measures movement, so its count starts at zero wherever the shaft is
+when the ODrive starts. An offset measured from this point is lost at every restart. Repeating
+the measurement each time is not a good solution, because it would move the cart about 73 mm
+each way once the belt is connected, and friction in the cart could affect the result.
+
+The encoder also has an index output, which gives one pulse per turn at a fixed place. When
+the offset is measured from this pulse, it stays the same after a restart and can be saved.
+The saved offset is 5294 counts.
+
+A new calibration can give a very different number that means the same. The motor has 7 pole
+pairs, so the magnetic field repeats itself 7 times per turn, or every 8192 / 7 = 1170 counts.
+Offsets that differ by a multiple of this are equally good.
+
+The motor must still find the pulse once after each restart. It turns slowly in one direction
+until the pulse arrives, which takes at most one turn. With the belt connected, this
+corresponds to 64 mm of cart movement, so the cart needs this much free space before the
+search starts.
+
+This was tested by restarting the ODrive and searching for the pulse, without measuring the
+offset again. The pulse was found, and the ODrive then used the saved offset and reported that
+the encoder was ready.
+
+By default, the ODrive uses 10 A for this search. It is therefore set to 2.5 A in
+`tools/odrive/configure.py`, and the speed is reduced to 0.29 turns per second. The search has
+no limit of its own and continues until the pulse is found. The calibration script stops it
+after 8 seconds.
+
+## Repeating the calibration
+
+The calibration must be repeated if the motor, the motor encoder or the wires between the
+motor and the ODrive are changed. The belt must be disconnected, and the emergency stop must
+be within reach.
+
+The windings are measured first. The new averages are written into `tools/odrive/configure.py`,
+which saves them on the ODrive:
+
+```bash
+venv/bin/python tools/odrive/measure_windings.py
+venv/bin/python tools/odrive/configure.py
+scripts/setup-linux.sh
+```
+
+The index search and the encoder offset are then done with the calibration script. It skips
+the windings, since they are already saved:
+
+```bash
+venv/bin/python tools/odrive/calibrate.py
+```
+
+The script asks before each step that moves the motor, and before it saves the results.
+Saving restarts the ODrive, so `scripts/setup-linux.sh` must be run afterwards. The settings
+and any errors can be shown without moving the motor:
+
+```bash
+venv/bin/python tools/odrive/get_configuration.py
+```
+
+## Remaining tests
+
+The motor has been calibrated, but has not yet been controlled with a torque command. These
+tests remain before the belt is connected:
+
+| Test | What it must show |
+| --- | --- |
+| Torque | The motor turns the right way, and the measured current matches the command |
+| Lost commands | The ODrive turns the motor off by itself when commands stop arriving |
+| Emergency stop | The motor loses power while it is turning |

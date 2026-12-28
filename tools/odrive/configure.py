@@ -3,6 +3,8 @@
 Usage: venv/bin/python tools/odrive/configure.py
 """
 
+import math
+
 import odrive
 from fibre.libfibre import ObjectLostError  # comes with odrive
 
@@ -21,8 +23,19 @@ axis.motor.config.torque_constant = 8.27 / 335  # Nm per ampere, from the KV val
 axis.motor.config.current_lim = 2.5  # ampere
 axis.motor.config.calibration_current = 2.5  # ampere
 
+# Motor windings, the averages from measure_windings.py
+axis.motor.config.phase_resistance = 0.1371  # ohm
+axis.motor.config.phase_inductance = 30.36e-6  # henry
+axis.motor.config.pre_calibrated = True  # use these values after a restart
+
 # Motor encoder: AMT102-V
 axis.encoder.config.cpr = 8192  # counts per turn
+axis.encoder.config.use_index = True  # one pulse per turn, at a fixed place
+
+# Index search: the motor turns slowly until the encoder sends the index pulse.
+# The ODrive's own values are 10 A and 40 rad/s, too much for this motor.
+axis.config.calibration_lockin.current = 2.5  # ampere
+axis.config.calibration_lockin.vel = 4 * math.pi  # electrical rad/s, 0.29 turns/s
 
 # CAN
 odrv.can.config.baud_rate = 1000000  # bit/s, same as can_bitrate in scripts/setup-linux.sh
@@ -40,7 +53,10 @@ print(f"Brake resistor:   {odrv.config.enable_brake_resistor}, {odrv.config.brak
 print(f"Pole pairs:       {axis.motor.config.pole_pairs}")
 print(f"Torque constant:  {axis.motor.config.torque_constant:.5f} Nm/A")
 print(f"Current limit:    {axis.motor.config.current_lim} A, calibration {axis.motor.config.calibration_current} A")
+print(f"Windings:         {axis.motor.config.phase_resistance:.4f} ohm, {axis.motor.config.phase_inductance * 1e6:.2f} uH")
 print(f"Encoder:          {axis.encoder.config.cpr} counts per turn")
+print(f"Encoder index:    {axis.encoder.config.use_index}")
+print(f"Index search:     {axis.config.calibration_lockin.current} A, {axis.config.calibration_lockin.vel:.2f} rad/s electrical")
 print(f"CAN speed:        {odrv.can.config.baud_rate} bit/s")
 print(f"CAN count:        {axis.config.can.encoder_count_rate_ms} ms")
 print(f"CAN pos/speed:    {axis.config.can.encoder_rate_ms} ms, M1 {odrv.axis1.config.can.encoder_rate_ms} ms")

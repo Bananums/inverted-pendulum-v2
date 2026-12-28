@@ -22,11 +22,13 @@ See [Machine setup](docs/chapters/04-machine-setup.md) for how the devices conne
 3. Fonts: a different one for headings, or for everything.
 4. Headings and tables: for example, accent-coloured chapter titles and clearer table headers.
 
-
 ### Odrive tool
+
 Run the odrive tool from the venv:
 
 venv/bin/odrivetool
+
+venv/bin/python tools/odrive/calibrate.py
 
 ### Dashboard
 
@@ -40,3 +42,12 @@ venv/bin/python apps/dashboard/server.py
 lsusb -t
 
 The camera should have its own controller going directly to the cpu.
+
+### steps in short
+
+- calibrate motor     → we can command a torque
+- test the motor      → small torque, belt off: right direction and size?
+- belt on             → torque becomes force on the cart
+- identify the system → how the cart and pendulum respond to that force
+- design controller   → uses those numbers, tested in simulation first
+- balance
