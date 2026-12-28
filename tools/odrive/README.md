@@ -56,6 +56,28 @@ Run the commands from the project folder.
 
 If the update fails, see [ODrive's guide](https://docs.odriverobotics.com/v/0.5.6/odrivetool.html#troubleshooting).
 
+## Set up an erased ODrive
+
+All settings are in `configure.py`, so no backup of the ODrive is needed. Only the encoder offset
+has to be measured again. The motor turns during the calibration, so the belt must be off:
+
+```bash
+venv/bin/python tools/odrive/configure.py
+./scripts/setup-linux.sh
+venv/bin/python tools/odrive/calibrate.py
+```
+
+Answer `yes` to all steps in `calibrate.py`, and to saving the results. Saving restarts the
+ODrive, so the index pulse must be found once more before the motor is ready:
+
+```bash
+./scripts/setup-linux.sh
+venv/bin/python tools/odrive/calibrate.py
+```
+
+This time, answer `yes` to the index search and `no` to the encoder offset. The same two commands
+are used after every normal restart.
+
 ## Lost access after a restart
 
 The ODrive restarts when you erase or save its settings, or update its firmware. Linux then
