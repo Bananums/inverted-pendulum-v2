@@ -152,13 +152,74 @@ and any errors can be shown without moving the motor:
 venv/bin/python tools/odrive/get_configuration.py
 ```
 
+## Torque test
+
+The motor was given a small torque in each direction, to check that it turns the right way and
+gets the current that it is asked for. Each push lasted one second, followed by one second with
+zero torque. Without the belt, almost nothing holds the motor back, so the ODrive reduced the
+torque as the speed came close to a limit of 2 turns per second. The commanded current is
+therefore lower on average than the 0.4 A that the test asked for.
+
+| Push | Commanded current | Measured current | Difference | Movement | Highest speed |
+| --- | --- | --- | --- | --- | --- |
+| Positive 1 | +0.166 A | +0.164 A | -0.003 A | +1.56 turns | +1.92 turns/s |
+| Negative 1 | -0.165 A | -0.161 A | +0.003 A | -1.56 turns | -1.88 turns/s |
+| Positive 2 | +0.167 A | +0.163 A | -0.004 A | +1.57 turns | +1.86 turns/s |
+| Negative 2 | -0.154 A | -0.153 A | +0.001 A | -1.62 turns | -1.83 turns/s |
+| Positive 3 | +0.152 A | +0.150 A | -0.001 A | +1.62 turns | +1.86 turns/s |
+| Negative 3 | -0.162 A | -0.158 A | +0.004 A | -1.58 turns | -1.86 turns/s |
+
+The motor turned the right way each time, and the measured current was within 0.004 A of the
+commanded current on average. The speed stayed below the limit, and the motor came to rest after
+the torque was set to zero.
+
+A single current reading has more noise than the currents in this test. The ODrive was
+therefore set to average the readings over about 12 ms. This only affects the reported value,
+and not how the motor is controlled.
+
+The test does not show how much torque the motor gives, since the ODrive only measures current.
+The torque constant must be measured separately to know this.
+
+### Smallest torque that moves the motor
+
+A current of 0.2 A did not turn the motor, 0.3 A turned it in only one direction, and 0.4 A
+turned it in both. The motor without the belt therefore needs about 0.3 to 0.4 A to start,
+which is about 0.007 to 0.010 Nm. The value probably depends on the position of the shaft,
+since the magnets hold it more strongly in some positions than in others.
+
+This matters for the controller, because smaller corrections than this may not move the cart.
+The belt and the cart add more friction, so it must be measured again when they are connected.
+
+The test can be repeated with the command below. The index search must be done first if the
+ODrive has restarted.
+
+```bash
+venv/bin/python tools/odrive/test_torque.py 0.4
+```
+
+## Watchdog test
+
+If the PC or the CAN connection fails, the motor must not continue with the last command it
+received. The ODrive has a watchdog for this, which turns the motor off when no CAN message has
+arrived for 0.1 seconds.
+
+The watchdog was tested with fault injection. The motor was turned at 1 turn per second with
+commands over CAN, and the USB cable of the CAN adapter was then pulled out. The watchdog timed
+out and the motor stopped, so the test passed.
+
+The watchdog is only turned on by the test scripts so far. It must be turned on permanently in
+`tools/odrive/configure.py` before the controller is used.
+
+The test can be repeated with:
+
+```bash
+venv/bin/python tools/odrive/test_watchdog.py
+```
+
 ## Remaining tests
 
-The motor has been calibrated, but has not yet been controlled with a torque command. These
-tests remain before the belt is connected:
+The motor follows torque commands, but one safety test remains before the belt is connected:
 
 | Test | What it must show |
 | --- | --- |
-| Torque | The motor turns the right way, and the measured current matches the command |
-| Lost commands | The ODrive turns the motor off by itself when commands stop arriving |
 | Emergency stop | The motor loses power while it is turning |
