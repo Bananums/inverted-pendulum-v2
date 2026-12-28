@@ -147,20 +147,24 @@ sends much more data over USB than either of them. The pendulum encoder test was
 repeated during the CAN test, with the camera running at 30 images per second. The table
 compares it with the first test, where the pendulum encoder was used alone.
 
-| Pendulum encoder | Alone | All devices |
-| --- | --- | --- |
-| Readings | 10,000 | 10,000 |
-| Median read time | 1.17 ms | 1.07 ms |
-| Slowest reading | 2.02 ms | 2.45 ms |
-| Missed readings | 0 | 0 |
-| Corrupt replies | 0 | 0 |
+| Pendulum encoder | Alone | All devices | With motor running |
+| --- | --- | --- | --- |
+| Readings | 10,000 | 10,000 | 10,000 |
+| Median read time | 1.17 ms | 1.07 ms | 1.17 ms |
+| Slowest reading | 2.02 ms | 2.45 ms | 2.06 ms |
+| Missed readings | 0 | 0 | 0 |
+| Corrupt replies | 0 | 0 | 0 |
 
 The slowest reading took 0.43 ms longer with all devices in use, but was still within the
 3 ms limit. This shows that the PC can read both sensors at 200 Hz while the camera is
 running.
 
-The motor was not running in any of these tests. A running motor can disturb the signals in
-nearby cables, so the tests must be repeated once the motor is in use.
+A running motor can disturb the signals in nearby cables, so the test was repeated while the
+motor turned at 2 to 10 turns per second in both directions, without the belt. No CAN messages
+were lost, and all pendulum readings arrived.
+
+The motor only used about 0.13 A in this test. The disturbance can increase with the current, so
+the test must be repeated when the motor moves the cart.
 
 ## Timing of the control loop
 
