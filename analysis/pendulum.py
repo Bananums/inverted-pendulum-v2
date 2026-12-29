@@ -3,7 +3,8 @@
 A model of the pendulum is swung from the same start as the real one, and its numbers are
 changed until the two swings match:
 
-    inertia x angular acceleration = -m g l sin(angle) - viscous x speed - dry x direction
+    inertia x angular acceleration =
+        -m g l sin(angle) - viscous x speed - dry x direction - air x speed^2 x direction
 
 Mass and balance point are weighed and measured, the rest comes from the swing. The data comes
 from apps/linux/record_pendulum, with the cart held still.
@@ -28,11 +29,12 @@ SMALLEST_SWING = 2.0   # degrees, smaller swings are left out
 
 
 def simulate(numbers, duration):
-    """Returns the angle at each step. The numbers are frequency, viscous, dry, angle, speed."""
-    frequency, viscous, dry, angle, speed = numbers
+    """Returns the angle at each step. Numbers: frequency, viscous, dry, air, angle, speed."""
+    frequency, viscous, dry, air, angle, speed = numbers
 
     def acceleration(angle, speed):
-        return -frequency**2 * math.sin(angle) - viscous * speed - dry * math.tanh(speed / 0.02)
+        return (-frequency**2 * math.sin(angle) - viscous * speed
+                - dry * math.tanh(speed / 0.02) - air * speed * abs(speed))
 
     angles = [angle]
     for _ in range(round(duration / STEP)):
@@ -47,14 +49,14 @@ def simulate(numbers, duration):
 def fit(time, angle):
     """Least squares with numerical derivatives. Returns the numbers, incl. the zero, and errors."""
     def errors(numbers):
-        model = simulate(numbers[:5], time[-1])
-        return np.interp(time, np.arange(len(model)) * STEP, model) + numbers[5] - angle
+        model = simulate(numbers[:6], time[-1])
+        return np.interp(time, np.arange(len(model)) * STEP, model) + numbers[6] - angle
 
     near = time < 0.05
     slope = np.polyfit(time[near], angle[near], 1)[0]
     crossings = np.nonzero(np.diff(np.sign(angle)))[0]
     period = 2 * np.mean(np.diff(time[crossings]))
-    numbers = np.array([2 * math.pi / period, 0.02, 0.02, angle[0], slope, 0.0])
+    numbers = np.array([2 * math.pi / period, 0.02, 0.02, 0.01, angle[0], slope, 0.0])
     # Match the start first, and then longer and longer, so that the swings stay in step.
     full = time, angle
     small = 1e-5
@@ -65,7 +67,7 @@ def fit(time, angle):
         current = errors(numbers)
         for _ in range(30):
             slopes = np.column_stack([(errors(numbers + step) - current) / small
-                                      for step in small * np.eye(6)])
+                                      for step in small * np.eye(7)])
             normal = slopes.T @ slopes
             change = np.linalg.solve(normal + damping * np.diag(np.diag(normal)), -slopes.T @ current)
             candidate = errors(numbers + change)
@@ -91,6 +93,8 @@ if __name__ == "__main__":
     first_zero = (last.max() + last.min()) / 2
     angle = angle - first_zero
 
+    start_angle = math.degrees(np.median(angle[:100]))
+
     # Start one second after the last time the angle was close to its largest, the release.
     released = np.nonzero(np.abs(angle) > 0.98 * np.abs(angle).max())[0][-1]
     swinging = np.nonzero(np.abs(angle) > math.radians(SMALLEST_SWING))[0][-1]
@@ -100,7 +104,7 @@ if __name__ == "__main__":
     time, angle = time[begin:swinging] - time[begin], angle[begin:swinging]
 
     numbers, errors = fit(time, angle)
-    frequency, viscous, dry, _, _, zero = numbers
+    frequency, viscous, dry, air, _, _, zero = numbers
     inertia = MASS * GRAVITY * BALANCE_POINT / frequency**2
     zero_count = (first_zero + zero) * counts_per_turn / (2 * math.pi) % counts_per_turn
 
@@ -108,10 +112,13 @@ if __name__ == "__main__":
     print(f"Used {time[-1]:.0f} s of swinging, from {math.degrees(np.abs(angle[:400]).max()):.0f} "
           f"to {math.degrees(np.abs(angle[-400:]).max()):.0f} degrees")
     print()
+    print(f"Held at first:       {start_angle:+.1f} degrees, so the count goes "
+          f"{'up' if start_angle > 0 else 'down'} towards the side it was released from")
     print(f"Hanging still at:    count {zero_count:.1f}")
     print(f"Period, small swing: {2 * math.pi / frequency:.4f} s")
     print(f"Inertia at pivot:    {inertia:.5f} kg m2")
     print(f"Friction, viscous:   {1e6 * viscous * inertia:.1f} uNm per rad/s")
     print(f"Friction, dry:       {1e6 * dry * inertia:.1f} uNm")
+    print(f"Air resistance:      {1e6 * air * inertia:.1f} uNm per (rad/s)^2")
     print(f"Typical error:       {math.degrees(np.std(errors)):.3f} degrees, "
           f"largest {math.degrees(np.abs(errors).max()):.3f}")

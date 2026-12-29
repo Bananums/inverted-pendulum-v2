@@ -215,3 +215,72 @@ The pendulum must be off, and the emergency stop must be within reach. The two e
 venv/bin/python tools/odrive/measure_cart.py <roller end> <motor end>
 venv/bin/python analysis/cart.py
 ```
+
+## Pendulum
+
+The pendulum is a hollow rod with a bolt at the end. The bolt moves the balance point further from
+the pivot, so the pendulum falls more slowly and is easier to balance. A small swing takes
+1.53 s, and the inertia around the pivot is 0.0183 kg m².
+
+### Direction and zero
+
+Hanging still is 0°, and counter-clockwise is positive, seen from the front. Moving the hanging
+pendulum to the right, towards the roller end, is therefore positive. The cart is also positive to
+the right.
+
+The encoder counts the other way: its count goes down when the pendulum is moved to the right. The
+sign must therefore be turned around in the program. The encoder shows 1147 of 16384 counts when the
+pendulum hangs still. This number must be measured again if the pendulum or the encoder is taken
+off.
+
+### Measurement
+
+The mass and the balance point were measured by hand:
+
+| | |
+| --- | --- |
+| Mass $m$ | 75 g |
+| Length from the pivot to the end | 68.5 cm |
+| Distance from the pivot to the balance point, $l$ | 42 cm |
+
+The pendulum was then held at about 90° and let go, twice from each side. The cart stood still with
+the motor off, and the angle was recorded 200 times per second for one minute.
+
+### Inertia and friction
+
+The swinging pendulum follows this equation, where $\theta$ is the angle and $\omega$ its speed:
+
+$$
+J \frac{d\omega}{dt} = -m g l \sin\theta - b \omega - T_d \cdot \text{sign}(\omega) - c \omega |\omega|
+$$
+
+Here, $J$ is the inertia around the pivot. The last three terms are the friction: $b$ grows with the
+speed, $T_d$ is the same at all speeds, and $c$ is the air resistance, which grows with the square of
+the speed. The equation was simulated from the start of each swing, and the numbers were changed until
+the simulation matched the measured angles.
+
+| | Right 1 | Right 2 | Left 1 | Left 2 |
+| --- | --- | --- | --- | --- |
+| Count when hanging still | 1145.5 | 1146.9 | 1147.3 | 1147.6 |
+| Time of a small swing | 1.530 s | 1.530 s | 1.530 s | 1.530 s |
+| Inertia $J$ | 0.0183 kg m² | 0.0183 kg m² | 0.0183 kg m² | 0.0183 kg m² |
+| Friction per speed $b$ | 515 µNm per rad/s | 559 µNm per rad/s | 503 µNm per rad/s | 451 µNm per rad/s |
+| Constant friction $T_d$ | 250 µNm | 266 µNm | 326 µNm | 327 µNm |
+| Air resistance $c$ | 254 µNm per (rad/s)² | 245 µNm per (rad/s)² | 258 µNm per (rad/s)² | 272 µNm per (rad/s)² |
+
+The simulation stays within 0.5° of the measured angle through the whole minute, and the typical
+error is below 0.2°. The four zeros are within 2.1 counts of each other, or 0.05°.
+
+The time of the swing is very accurate, but it only gives the ratio between the inertia and $m l$. The
+inertia itself is therefore only as accurate as the mass and the balance point. The three friction
+numbers vary more, since the swing does not separate them clearly. Together, they describe the
+friction well.
+
+### Repeating the measurement
+
+The motor supply must be off, and the pendulum must be able to swing freely:
+
+```bash
+./bazel-bin/apps/linux/record_pendulum data/pendulum/<name>.csv
+venv/bin/python analysis/pendulum.py data/pendulum/<name>.csv
+```
