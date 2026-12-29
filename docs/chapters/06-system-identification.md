@@ -246,7 +246,7 @@ The mass and the balance point were measured by hand:
 The pendulum was then held at about 90° and let go, twice from each side. The cart stood still with
 the motor off, and the angle was recorded 200 times per second for one minute.
 
-### Inertia and friction
+### Model of the swing
 
 The swinging pendulum follows this equation, where $\theta$ is the angle and $\omega$ its speed:
 
@@ -254,10 +254,71 @@ $$
 J \frac{d\omega}{dt} = -m g l \sin\theta - b \omega - T_d \cdot \text{sign}(\omega) - c \omega |\omega|
 $$
 
-Here, $J$ is the inertia around the pivot. The last three terms are the friction: $b$ grows with the
-speed, $T_d$ is the same at all speeds, and $c$ is the air resistance, which grows with the square of
-the speed. The equation was simulated from the start of each swing, and the numbers were changed until
-the simulation matched the measured angles.
+Here, $J$ is the inertia around the pivot, and $m g l \sin\theta$ is the torque from gravity. The
+last three terms are the friction: $b$ grows with the speed, $T_d$ is the same at all speeds, and
+$c$ is the air resistance, which grows with the square of the speed.
+
+Dividing by $J$ shows what can be learned from the angle alone:
+
+$$
+\frac{d\omega}{dt} = -\omega_0^2 \sin\theta - \frac{b}{J} \omega
+- \frac{T_d}{J} \cdot \text{sign}(\omega) - \frac{c}{J} \omega |\omega|,
+\qquad \omega_0^2 = \frac{m g l}{J}
+$$
+
+The mass, the balance point and the inertia all affect the movement, but only through these ratios.
+The inertia comes from the same mass, and can be written as $J = m k^2$, where $k$ tells how far from
+the pivot the mass is placed. The mass then cancels:
+
+$$
+\omega_0^2 = \frac{m g l}{m k^2} = \frac{g l}{k^2}
+$$
+
+Without friction, a heavier pendulum of the same shape therefore swings in exactly the same way. What
+matters is where the mass is placed. The bolt at the end changes both $l$ and $k$, which is why it
+makes the pendulum slower.
+
+The swing gives $\omega_0^2$, but not $m$, $l$ and $J$ one by one. The mass and the balance point must
+therefore be measured separately to find the inertia.
+
+### Finding the numbers
+
+The equation is simulated with a first guess for the ratios, and the simulated angle
+$\theta_\text{sim}$ is compared with the measured angle $\theta$. The numbers are then adjusted until
+the sum of the squared differences over all the samples is as small as possible:
+
+$$
+\min \sum_i \left( \theta_\text{sim}(t_i) + \theta_\text{zero} - \theta(t_i) \right)^2
+$$
+
+Besides the four ratios, the zero $\theta_\text{zero}$ and the angle and speed at the start are
+adjusted. The comparison starts one second after the pendulum is let go, so the release itself does
+not affect the result.
+
+Each number can be found because it changes the swing in its own way:
+
+| Number | How it shows in the swing |
+| --- | --- |
+| $\omega_0^2$ | How fast the pendulum swings |
+| $b/J$ | Each swing becomes smaller by the same percentage |
+| $T_d/J$ | Each swing becomes smaller by the same angle, which is clearest in small swings |
+| $c/J$ | Large swings lose a larger percentage than small swings |
+
+The time $T_0$ of a small swing gives $\omega_0 = 2\pi / T_0$. Large swings take longer, which the
+simulation takes into account by using $\sin\theta$ instead of a simplification for small angles.
+
+The measured mass and balance point then give the inertia, and the inertia gives the three friction
+numbers from their ratios:
+
+$$
+J = \frac{m g l}{\omega_0^2}
+$$
+
+The full length of the pendulum is not used, only the distance $l$ to the balance point. The full
+length can only give a rough check, by calculating the inertia of
+an even rod with a small mass at the end.
+
+### Result
 
 | | Right 1 | Right 2 | Left 1 | Left 2 |
 | --- | --- | --- | --- | --- |
@@ -271,10 +332,20 @@ the simulation matched the measured angles.
 The simulation stays within 0.5° of the measured angle through the whole minute, and the typical
 error is below 0.2°. The four zeros are within 2.1 counts of each other, or 0.05°.
 
-The time of the swing is very accurate, but it only gives the ratio between the inertia and $m l$. The
-inertia itself is therefore only as accurate as the mass and the balance point. The three friction
-numbers vary more, since the swing does not separate them clearly. Together, they describe the
-friction well.
+The time of the swing is the most accurate result. The inertia and the friction numbers are only as
+accurate as the mass and the balance point, since an error in $m l$ changes all of them by the same
+percentage. The friction numbers also vary more between the swings, because their effects overlap: a
+little more of one can hide a little less of another. Together, they still describe the friction well.
+
+This matters little for balancing. When the cart accelerates, the effect on the pendulum depends on
+
+$$
+\frac{m l}{J} = \frac{\omega_0^2}{g}
+$$
+
+which comes directly from the time of the swing. The mass and the balance point only decide how hard
+the pendulum pushes back on the cart, and that force is small, since the cart is much heavier than the
+pendulum.
 
 ### Repeating the measurement
 
