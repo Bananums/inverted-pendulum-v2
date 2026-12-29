@@ -209,8 +209,8 @@ The watchdog was tested with fault injection. The motor was turned at 1 turn per
 commands over CAN, and the USB cable of the CAN adapter was then pulled out. The watchdog timed
 out and the motor stopped, so the test passed.
 
-The watchdog is only turned on by the test scripts so far. It must be turned on permanently in
-`tools/odrive/configure.py` before the controller is used.
+The scripts turn on the watchdog by themselves while they use the motor. For the control program over
+CAN, it must be turned on permanently, see [Check watchdog](08-control-software.md#check-watchdog).
 
 The test can be repeated with:
 

@@ -54,3 +54,13 @@ bool CanSocket::read(CanFrame& frame, int timeout_ms) {
     std::copy(raw.data, raw.data + 8, frame.data.begin());
     return true;
 }
+
+void CanSocket::write(const CanFrame& frame) {
+    can_frame raw{};
+    raw.can_id = frame.id;
+    raw.can_dlc = frame.size;
+    std::copy(frame.data.begin(), frame.data.end(), raw.data);
+    if (::write(fd_, &raw, sizeof raw) != static_cast<ssize_t>(sizeof raw)) {
+        fail(errno, "CAN write failed");
+    }
+}

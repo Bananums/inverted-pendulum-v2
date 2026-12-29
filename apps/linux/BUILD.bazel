@@ -55,3 +55,20 @@ cc_binary(
         "//platform/linux:serial_port",
     ],
 )
+
+cc_binary(
+    name = "control_loop",
+    srcs = [
+        "control_loop.cpp",
+        "encoder_port.hpp",
+    ],
+    deps = [
+        "//core/can:can_frame",
+        "//core/machine",
+        "//core/odrive:odrive_can",
+        "//core/pendulum_encoder:amt21",
+        "//core/state_machine",
+        "//platform/linux:can_socket",
+        "//platform/linux:serial_port",
+    ],
+)

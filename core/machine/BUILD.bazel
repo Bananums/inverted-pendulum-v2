@@ -1,0 +1,13 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# Sensor counts to metres and radians for this machine. Used on every platform.
+cc_library(
+    name = "machine",
+    srcs = ["machine.cpp"],
+    hdrs = ["machine.hpp"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//core/odrive:odrive_can",
+        "//core/pendulum_encoder:amt21",
+    ],
+)

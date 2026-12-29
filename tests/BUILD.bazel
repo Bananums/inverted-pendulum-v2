@@ -11,3 +11,15 @@ cc_test(
     srcs = ["test_odrive_can.cpp"],
     deps = ["//core/odrive:odrive_can"],
 )
+
+cc_test(
+    name = "test_machine",
+    srcs = ["test_machine.cpp"],
+    deps = ["//core/machine"],
+)
+
+cc_test(
+    name = "test_state_machine",
+    srcs = ["test_state_machine.cpp"],
+    deps = ["//core/state_machine"],
+)

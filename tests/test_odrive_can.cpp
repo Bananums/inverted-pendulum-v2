@@ -33,6 +33,24 @@ int main() {
     too_short.size = 4;
     check(!odrive::decode_encoder_count(too_short, 0), "short message is rejected");
 
+    // Recorded from the real ODrive with the motor off and no errors.
+    const CanFrame idle{0x001, 8, {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x80}};
+    const auto heartbeat = odrive::decode_heartbeat(idle, 0);
+    check(heartbeat && heartbeat->axis_error == 0 && heartbeat->axis_state == 1, "heartbeat");
+    check(!heartbeat->part_error, "no error in the parts");
+    CanFrame overspeed = idle;
+    overspeed.data[7] = 0x81;
+    check(odrive::decode_heartbeat(overspeed, 0)->part_error, "error in the controller part");
+    CanFrame pressed = idle;
+    pressed.data[1] = 0x20;
+    check(odrive::decode_heartbeat(pressed, 0)->axis_error == 0x2000, "end switch error");
+    check(!odrive::decode_heartbeat(recorded, 0), "position is not a heartbeat");
+
+    check(odrive::encode_clear_errors(0).id == 0x018, "clear errors");
+    const CanFrame torque = odrive::encode_torque(0, 0.5f);  // 0.5 is 0x3F000000 as a float
+    check(torque.id == 0x00E && torque.size == 4 && torque.data[3] == 0x3F && torque.data[0] == 0,
+          "torque, lowest byte first");
+
     if (failures == 0) std::printf("all tests passed\n");
     return failures == 0 ? 0 : 1;
 }

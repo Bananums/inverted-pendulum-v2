@@ -18,6 +18,10 @@ public:
     // Throws std::system_error if CAN fails, such as when the adapter is unplugged.
     bool read(CanFrame& frame, int timeout_ms);
 
+    // Hands a message to Linux for sending. That does not prove that anyone received it.
+    // Throws std::system_error if Linux does not accept it.
+    void write(const CanFrame& frame);
+
 private:
     int fd_;
 };

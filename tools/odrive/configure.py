@@ -1,13 +1,21 @@
 """Configure the ODrive for the inverted pendulum, and save it on the ODrive.
 
-Usage: venv/bin/python tools/odrive/configure.py
+Usage: venv/bin/python tools/odrive/configure.py [--watchdog]
+
+--watchdog turns on the ODrive's watchdog, which the control program over CAN needs. Without it,
+the watchdog is turned off, which the other scripts in this folder need.
 """
 
 import math
+import sys
 
 import odrive
 from odrive.enums import GPIO_MODE_DIGITAL_PULL_DOWN
 from fibre.libfibre import ObjectLostError  # comes with odrive
+
+if sys.argv[1:] not in ([], ["--watchdog"]):
+    sys.exit("Unknown argument. Usage: configure.py [--watchdog]")
+use_watchdog = "--watchdog" in sys.argv
 
 print("Looking for the ODrive...")
 odrv = odrive.find_any(timeout=10)
@@ -54,6 +62,11 @@ for switch in (switch_1, switch_2):
     switch.config.debounce_ms = 5  # ignore shorter pulses, such as noise
     switch.config.enabled = True
 
+# Watchdog: the ODrive turns the motor off when it has not been spoken to for this long. While it
+# is on, an ODrive that nobody talks to shows a watchdog error. That is normal.
+axis.config.watchdog_timeout = 0.1  # seconds
+axis.config.enable_watchdog = use_watchdog
+
 # CAN
 odrv.can.config.baud_rate = 1000000  # bit/s, same as can_bitrate in scripts/setup-linux.sh
 
@@ -76,6 +89,7 @@ print(f"Encoder index:    {axis.encoder.config.use_index}")
 print(f"Index search:     {axis.config.calibration_lockin.current} A, {axis.config.calibration_lockin.vel:.2f} rad/s electrical")
 for name, switch in (("End switch 1:", switch_1), ("End switch 2:", switch_2)):
     print(f"{name:<17} GPIO {switch.config.gpio_num}, enabled {switch.config.enabled}, {switch.config.debounce_ms} ms")
+print(f"Watchdog:         {axis.config.enable_watchdog}, {axis.config.watchdog_timeout:.1f} s")
 print(f"CAN speed:        {odrv.can.config.baud_rate} bit/s")
 print(f"CAN count:        {axis.config.can.encoder_count_rate_ms} ms")
 print(f"CAN pos/speed:    {axis.config.can.encoder_rate_ms} ms, M1 {odrv.axis1.config.can.encoder_rate_ms} ms")

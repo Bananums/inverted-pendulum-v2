@@ -51,3 +51,9 @@ The camera should have its own controller going directly to the cpu.
 - identify the system → how the cart and pendulum respond to that force
 - design controller   → uses those numbers, tested in simulation first
 - balance
+
+### check:
+
+- core/state_machine
+- core/machine
+- apps/linux/control_loop.cpp

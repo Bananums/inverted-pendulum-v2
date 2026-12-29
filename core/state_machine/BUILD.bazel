@@ -1,0 +1,14 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# Decides which phase the machine is in. Used on every platform.
+cc_library(
+    name = "state_machine",
+    srcs = ["state_machine.cpp"],
+    hdrs = ["state_machine.hpp"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//core/machine",
+        "//core/odrive:odrive_can",
+        "//core/pendulum_encoder:amt21",
+    ],
+)
