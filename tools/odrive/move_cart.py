@@ -4,7 +4,7 @@ The cart MOVES. Start with it in the middle of the rail, with the pendulum secur
 at the emergency stop. Nothing is saved on the ODrive.
 
 Run calibrate.py first if the ODrive has restarted, to find the index pulse. That moves the
-cart up to 6.4 cm one way.
+cart up to 6.0 cm one way.
 
 Usage: venv/bin/python tools/odrive/move_cart.py [distance in cm]
 """
@@ -22,13 +22,13 @@ from odrive.enums import (
 )
 from odrive.utils import dump_errors
 
-CM_PER_TURN = 6.4      # 32 teeth, 2 mm between them
+CM_PER_TURN = 6.0      # 30 teeth, 2 mm between them
 MAX_DISTANCE = 20.0    # cm, the most this script allows
 MARGIN = 2.0           # cm past the distance before the motor is turned off
 SPEED = 5.0            # cm/s
 SPEED_LIMIT = 15.0     # cm/s, the ODrive turns the motor off at 1.2 times this
 RAMP = 25.0            # cm/s, per second
-MAX_CURRENT = 1.0      # ampere, about 2.6 N on the cart
+MAX_CURRENT = 1.0      # ampere, about 2.8 N on the cart
 WATCHDOG = 0.1         # seconds without contact before the ODrive turns the motor off
 
 

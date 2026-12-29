@@ -24,14 +24,14 @@ from odrive.enums import (
 )
 from odrive.utils import dump_errors
 
-CM_PER_TURN = 6.4      # 32 teeth, 2 mm between them
+CM_PER_TURN = 6.0      # 30 teeth, 2 mm between them
 SPEED = 5.0            # cm/s, when looking for the ends
 SPEED_LIMIT = 15.0     # cm/s, the ODrive turns the motor off at 1.2 times this
 RETURN_SPEED = 15.0    # cm/s, to the middle once both ends are known
 RETURN_LIMIT = 25.0    # cm/s, the speed limit on the way there
 SLOW_DOWN = 6.0        # cm before the target, where the cart slows down to SPEED again
 RAMP = 25.0            # cm/s, per second
-MAX_CURRENT = 1.0      # ampere, about 2.6 N, of which about half overcomes the friction
+MAX_CURRENT = 1.0      # ampere, about 2.8 N, of which about half overcomes the friction
 MAX_TRAVEL = 110.0     # cm in one direction, longer than the rail
 STILL_TIME = 0.4       # the cart is stuck when it has moved less than
 STILL_DISTANCE = 0.2   # this many cm in this many seconds

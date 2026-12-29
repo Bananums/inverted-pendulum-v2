@@ -76,7 +76,7 @@ venv/bin/python tools/odrive/find_index.py
 ```
 
 The same two commands are used after every normal restart, also with the belt on. The cart then
-moves up to 6.4 cm, so place it near the middle first.
+moves up to 6.0 cm, so place it near the middle first.
 
 ## Lost access after a restart
 

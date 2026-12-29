@@ -273,7 +273,6 @@ shorter than 5 ms are ignored, so that electrical noise does not stop the motor.
 settings are in `tools/odrive/configure.py`.
 
 :::{note}
-The ODrive reports the right error for each switch when it is pressed by hand. Loose
-wires and stopping a moving cart are not tested yet, so the switches cannot be relied
-on.
+Both switches turned the motor off when the cart was driven slowly into them, twice at
+each end. Loose wires and higher speeds are not tested.
 :::

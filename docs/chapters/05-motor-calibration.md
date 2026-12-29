@@ -111,7 +111,7 @@ Offsets that differ by a multiple of this are equally good.
 
 The motor must still find the pulse once after each restart. It turns slowly in one direction
 until the pulse arrives, which takes at most one turn. With the belt connected, this
-corresponds to 64 mm of cart movement, so the cart needs this much free space before the
+corresponds to 60 mm of cart movement, so the cart needs this much free space before the
 search starts.
 
 This was tested by restarting the ODrive and searching for the pulse, without measuring the

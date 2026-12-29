@@ -8,7 +8,7 @@ See [Machine setup](docs/chapters/04-machine-setup.md) for how the devices conne
 
 ## Hardware planning
 
-- [GT2 32-tooth pulley](docs/hardware/gt2-32t-pulley.md) — pitch terminology, working dimensions, and motor-to-cart conversion.
+- [GT2 30-tooth pulley](docs/notes/hardware/gt2-30t-pulley.md) — pitch terminology, working dimensions, and motor-to-cart conversion.
 - [Cart–pendulum model derivation](docs/models/cart-pendulum.md) — pendulum, belt-driven cart, and their coupled dynamics.
 - [Model and observer checklist](docs/model-and-observer-checklist.md) — quantities to measure, experiments, uncertainty, and estimator design.
 - [System identification and controller development](docs/system-identification.md) — experiments, model validation, and controller comparison.

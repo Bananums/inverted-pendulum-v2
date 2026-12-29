@@ -109,8 +109,8 @@ Friction torque at each speed, in both measurements. Negative speeds are the neg
 
 The friction is between 3.3 and 3.8 mNm, with an average of 3.5 mNm. It becomes slightly lower
 at higher speed, but the change is small, and a constant value is a good approximation in this
-range. On the cart, this corresponds to a force of about 0.35 N, which is the torque divided by
-the radius of the pulley, 10.2 mm.
+range. On the cart, this corresponds to a force of about 0.37 N, which is the torque divided by
+the radius of the pulley, 9.55 mm.
 
 More torque is needed to start the motor than to keep it turning. In the
 [torque test](05-motor-calibration.md#torque-test), the motor needed 0.3 to 0.4 A to start, which
@@ -128,3 +128,90 @@ venv/bin/python analysis/motor.py
 ```
 
 The figures are made with `analysis/plot_motor.py`.
+
+## Rail
+
+The cart can move 77.2 cm between the two end switches. The cart was driven slowly into each
+switch twice, and both times it stopped at the same place within 0.1 mm.
+
+The distance is calculated from the turns of the motor. The pulley has 30 teeth with 2 mm between
+them, so one turn moves the cart 6.0 cm. The teeth were counted, and the outer diameter was
+measured to about 18.6 mm, which also fits 30 teeth.
+
+A tape measure gives about the same distance. The rail is about 83 cm long and the cart is 6.5 cm
+wide, which leaves about 76.5 cm for the cart to move.
+
+The control program should keep the cart within the middle 80% of the rail, which is 30.9 cm to
+each side of the middle. That leaves 7.7 cm at each end for braking.
+
+The ODrive counts the position from where it started, so the ends must be found again after
+every restart:
+
+```bash
+venv/bin/python tools/odrive/find_index.py
+venv/bin/python tools/odrive/find_rail_ends.py
+```
+
+## Cart
+
+The moving mass of the cart is 0.75 kg, without the pendulum. The friction is 1.3 N, and rises by
+2.2 N for each m/s.
+
+### Measurement
+
+The cart was driven 23 cm to each side of the middle, with the pendulum removed. The speed was
+raised in steps from 9 to 47 cm/s, and the acceleration from 0.5 to 3.8 m/s². The position, speed
+and current were recorded all the way. The whole measurement was done twice.
+
+### Mass and friction
+
+The motor pushes the cart with a force of $F = K_t I / r$, where $r$ = 9.55 mm is the radius of
+the pulley. The force speeds up the mass and overcomes the friction:
+
+$$
+F = M \frac{dv}{dt} + F_c \cdot \text{sign}(v) + B v + F_0
+$$
+
+Here, $M$ is the moving mass, $F_c$ is the friction that is always there, $B$ is the friction that
+grows with the speed, and $F_0$ is a force that always points the same way, as from a rail that
+is not level. The four numbers that fit all the data best were calculated with least squares.
+The equation was averaged over pieces of 0.1 s, since the acceleration at a single moment is too
+noisy.
+
+| | First measurement | Second measurement |
+| --- | --- | --- |
+| Moving mass $M$ | 0.760 kg | 0.740 kg |
+| Friction $F_c$ | 1.27 N | 1.26 N |
+| Friction per speed $B$ | 2.18 N per m/s | 2.16 N per m/s |
+| Constant force $F_0$ | 0.00 N | 0.00 N |
+
+The moving mass is more than the weight of the cart. It includes the rotor of the motor, the
+pulleys and the belt, which must also be sped up. The motor's own friction of 0.37 N is part of
+the 1.3 N. Since there is no constant force, the rail is level enough to be ignored.
+
+All the results except $F_0$ change by the same percentage as the torque constant, if that is
+wrong.
+
+### Braking distance
+
+With the full motor current of 2.5 A, the motor pushes with 7.0 N. The table shows the highest
+speed the cart can have when it leaves the 80% area, and still stop within the last 7.7 cm. These
+speeds are calculated, not tested, and the 75 g pendulum is simply added to the mass.
+
+| | Without pendulum | With pendulum |
+| --- | --- | --- |
+| Full motor force and friction | 1.5 m/s | 1.4 m/s |
+| Motor off, friction only | 0.7 m/s | 0.6 m/s |
+
+Above about 0.6 m/s, the cart can therefore hit the end of the rail if the motor is turned off by an
+error close to the end.
+
+### Repeating the measurement
+
+The pendulum must be off, and the emergency stop must be within reach. The two ends come from
+`find_rail_ends.py`:
+
+```bash
+venv/bin/python tools/odrive/measure_cart.py <roller end> <motor end>
+venv/bin/python analysis/cart.py
+```

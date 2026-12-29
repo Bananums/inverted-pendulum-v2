@@ -159,7 +159,7 @@ are wired together is covered in the electrical chapter.
 
 | Component       | Purpose                                 | Part                                                    |
 | --------------- | --------------------------------------- | ------------------------------------------------------- |
-| Belt and pulley | Turns motor rotation into cart travel   | GT2, 32 teeth                                           |
+| Belt and pulley | Turns motor rotation into cart travel   | GT2, 30 teeth                                           |
 | Power supply    | Powers the ODrive                       | 19.5 V, 65 W (planned); 350 W lab supply for validation |
 | Brake resistor  | Absorbs energy when the cart brakes     | 2 Ω ± 5 % (J), 50 W                                     |
 | RS-485 adapter  | Connects the PC to the pendulum encoder | Waveshare USB to RS232/485/TTL                          |

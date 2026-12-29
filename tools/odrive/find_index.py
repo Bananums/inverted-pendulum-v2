@@ -1,7 +1,7 @@
 """Find the motor encoder's index pulse. Needed after every restart of the ODrive.
 
 The motor TURNS slowly one way, one turn at most. With the belt on, the cart moves up to
-6.4 cm, so place it near the middle of the rail. Nothing is saved.
+6.0 cm, so place it near the middle of the rail. Nothing is saved.
 
 Errors from the end switches are cleared first. Any other error stops the script.
 
@@ -62,7 +62,7 @@ if axis.config.calibration_lockin.current > MAX_CURRENT or not axis.encoder.conf
 if not axis.motor.is_calibrated or not axis.encoder.config.pre_calibrated:
     sys.exit("Stopped: no saved calibration. Take the belt off and run calibrate.py first.")
 
-print("The motor TURNS slowly one way, and the cart moves up to 6.4 cm.")
+print("The motor TURNS slowly one way, and the cart moves up to 6.0 cm.")
 if input("Cart near the middle, and emergency stop within reach? Type yes to start: ") != "yes":
     sys.exit("Stopped: nothing was done.")
 

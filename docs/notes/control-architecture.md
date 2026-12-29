@@ -10,9 +10,9 @@ Confirmed by the builder:
 - AMT213F-V on the pendulum, using the 8 mm sleeve, connected through a Waveshare USB–RS-485 converter.
 - ODrive v3.6 drives the cart motor; its AMT102 encoder connects directly to the ODrive.
 - CANable connects the PC to the ODrive for feedback and setpoints.
-- Cart transmission: belt and a reported GT2 pulley with 32 teeth, mounted
+- Cart transmission: belt and a GT2 pulley with 30 teeth, mounted
   directly on the motor's 5 mm shaft (`G=1`). A 2 mm belt pitch is assumed pending verification;
-  see the [pulley reference](hardware/gt2-32t-pulley.md) and
+  see the [pulley reference](hardware/gt2-30t-pulley.md) and
   [mechanical derivation](models/cart-pendulum.md).
 - Goal: data-driven system identification and a high-performance controller. The
   controller family is open; LQR was an example, not a commitment. Motor torque

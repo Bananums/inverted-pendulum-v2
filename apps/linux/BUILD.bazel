@@ -43,3 +43,15 @@ cc_binary(
         "//platform/linux:can_socket",
     ],
 )
+
+cc_binary(
+    name = "record_pendulum",
+    srcs = [
+        "encoder_port.hpp",
+        "record_pendulum.cpp",
+    ],
+    deps = [
+        "//core/pendulum_encoder:amt21",
+        "//platform/linux:serial_port",
+    ],
+)
