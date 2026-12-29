@@ -215,3 +215,65 @@ RS485 GND is left unconnected and should not be bridged to TTL GND.
 
 With this wiring, the encoder answered at 115200 baud, and all 5000 readings in a
 test had valid checksums.
+
+## Extension: end switches
+
+The end switches are an addition to the wiring above and are not part of the main
+diagram. They are the last line of defence: if the cart reaches an end of the rail,
+the ODrive turns the motor off by itself, without help from the PC.
+
+There is no room for the cart to pass a switch, so a switch is only pressed when the
+cart is already at the hard stop. The switches therefore do not prevent a collision.
+They only keep the motor from pushing on after one. Braking the cart before it gets
+there is the job of the control program, which has to keep it within the middle 80% of
+the rail.
+
+Each switch sits on a small board with three wires:
+
+| Wire | Purpose | Switch 1 (motor end) | Switch 2 (roller end) |
+| --- | --- | --- | --- |
+| Green | Signal | GPIO 7 | GPIO 8 |
+| Red | Power | 3.3V (not 5V) | 3.3V (not 5V) |
+| Black | Ground | GND | GND |
+
+The cable of switch 2 is lengthened with a three-wire extension, and its colours do
+**not** match the colours of the switch:
+
+| Switch 2 | Extension | ODrive |
+| --- | --- | --- |
+| Green | Black | GPIO 8 |
+| Red | White | 3.3V |
+| Black | Red | GND |
+
+At the ODrive, the red wire of the extension is therefore ground, and the black wire
+is the signal.
+
+All six wires go to the ODrive. Turn the power off and unplug the ODrive USB before
+connecting them.
+
+### How the switches work
+
+Each switch connects the signal to 3.3V when it is free, and to GND when it is
+pressed. The ODrive therefore reads 1 when the switch is free and 0 when it is
+pressed. A pull-down inside the ODrive pulls the signal to 0 when nothing is
+connected to it, so a loose signal or 3.3V wire should count as a pressed switch and
+stop the motor.
+
+The ODrive names the switches after its own direction, where the position increases
+towards the motor:
+
+| Switch | Place | Name in the ODrive | Error when pressed |
+| --- | --- | --- | --- |
+| 1 | Motor end (left) | `max_endstop` | `MAX_ENDSTOP_PRESSED` |
+| 2 | Roller end (right) | `min_endstop` | `MIN_ENDSTOP_PRESSED` |
+
+Left and right are seen from the front, with the pendulum hanging in front of the
+table. Either switch turns the motor off, whichever way the cart is moving. Pulses
+shorter than 5 ms are ignored, so that electrical noise does not stop the motor. The
+settings are in `tools/odrive/configure.py`.
+
+:::{note}
+The ODrive reports the right error for each switch when it is pressed by hand. Loose
+wires and stopping a moving cart are not tested yet, so the switches cannot be relied
+on.
+:::

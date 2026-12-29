@@ -72,11 +72,11 @@ ODrive, so the index pulse must be found once more before the motor is ready:
 
 ```bash
 ./scripts/setup-linux.sh
-venv/bin/python tools/odrive/calibrate.py
+venv/bin/python tools/odrive/find_index.py
 ```
 
-This time, answer `yes` to the index search and `no` to the encoder offset. The same two commands
-are used after every normal restart.
+The same two commands are used after every normal restart, also with the belt on. The cart then
+moves up to 6.4 cm, so place it near the middle first.
 
 ## Lost access after a restart
 

@@ -6,6 +6,7 @@ Usage: venv/bin/python tools/odrive/configure.py
 import math
 
 import odrive
+from odrive.enums import GPIO_MODE_DIGITAL_PULL_DOWN
 from fibre.libfibre import ObjectLostError  # comes with odrive
 
 print("Looking for the ODrive...")
@@ -39,6 +40,20 @@ axis.encoder.config.use_index = True  # one pulse per turn, at a fixed place
 axis.config.calibration_lockin.current = 2.5  # ampere
 axis.config.calibration_lockin.vel = 4 * math.pi  # electrical rad/s, 0.29 turns/s
 
+# End switches: the ODrive turns the motor off when one is pressed. The pin reads 1
+# when the switch is free and 0 when it is pressed. The pull-down makes a loose
+# signal or 3.3V wire read 0 as well, so it also stops the motor.
+odrv.config.gpio7_mode = GPIO_MODE_DIGITAL_PULL_DOWN
+odrv.config.gpio8_mode = GPIO_MODE_DIGITAL_PULL_DOWN
+switch_1 = axis.max_endstop  # motor end, the positive direction
+switch_2 = axis.min_endstop  # roller end
+switch_1.config.gpio_num = 7
+switch_2.config.gpio_num = 8
+for switch in (switch_1, switch_2):
+    switch.config.is_active_high = False  # pressed is 0
+    switch.config.debounce_ms = 5  # ignore shorter pulses, such as noise
+    switch.config.enabled = True
+
 # CAN
 odrv.can.config.baud_rate = 1000000  # bit/s, same as can_bitrate in scripts/setup-linux.sh
 
@@ -59,6 +74,8 @@ print(f"Windings:         {axis.motor.config.phase_resistance:.4f} ohm, {axis.mo
 print(f"Encoder:          {axis.encoder.config.cpr} counts per turn")
 print(f"Encoder index:    {axis.encoder.config.use_index}")
 print(f"Index search:     {axis.config.calibration_lockin.current} A, {axis.config.calibration_lockin.vel:.2f} rad/s electrical")
+for name, switch in (("End switch 1:", switch_1), ("End switch 2:", switch_2)):
+    print(f"{name:<17} GPIO {switch.config.gpio_num}, enabled {switch.config.enabled}, {switch.config.debounce_ms} ms")
 print(f"CAN speed:        {odrv.can.config.baud_rate} bit/s")
 print(f"CAN count:        {axis.config.can.encoder_count_rate_ms} ms")
 print(f"CAN pos/speed:    {axis.config.can.encoder_rate_ms} ms, M1 {odrv.axis1.config.can.encoder_rate_ms} ms")
