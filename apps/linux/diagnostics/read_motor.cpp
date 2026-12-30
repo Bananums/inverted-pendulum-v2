@@ -15,7 +15,7 @@
 int main() {
     using Clock = std::chrono::steady_clock;
     try {
-        CanSocket can(kCanInterface);
+        CanSocket can(config::kCanInterface);
         auto next_print = Clock::now();
         while (true) {
             // Linux only: wait for the next message.
@@ -27,7 +27,7 @@ int main() {
             }
 
             // Shared code: work out what it means. Other messages are skipped.
-            const auto counts = odrive::decode_encoder_count(frame, kMotorNode);
+            const auto counts = odrive::decode_encoder_count(frame, config::kMotorNode);
             if (!counts) continue;
 
             // The position arrives every 2 ms, which is too fast to read.

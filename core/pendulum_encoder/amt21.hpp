@@ -3,7 +3,6 @@
 #pragma once
 
 #include <cstdint>
-#include <optional>
 
 namespace amt21 {
 
@@ -12,12 +11,17 @@ constexpr std::uint8_t kPositionRequest = 0x54;
 constexpr int kReplySize = 2;
 constexpr int kCountsPerTurn = 16384;  // 14 bits
 
+enum class [[nodiscard]] Status {
+    kOk,
+    kChecksumFailed
+};
+
 // Turns the two reply bytes, in the order received, into a position of 0..16383.
 // Returns nothing if the check bits are wrong.
-std::optional<std::uint16_t> decode(std::uint8_t low, std::uint8_t high);
+ Status Decode(std::uint8_t low, std::uint8_t high, std::uint16_t& count);
 
 // Angle in radians, in [-pi, pi), measured from the count `zero`.
 // `sign` is +1 or -1 and sets which way is positive.
-float counts_to_angle(std::uint16_t counts, std::uint16_t zero, int sign);
+float CountsToAngle(std::uint16_t counts, std::uint16_t zero, int sign);
 
 }  // namespace amt21

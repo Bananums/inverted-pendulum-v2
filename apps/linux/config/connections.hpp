@@ -3,6 +3,7 @@
 
 #include <cstdint>
 
+namespace config {
 // The pendulum encoder's USB adapter, by serial number, so it is found whichever ttyUSB
 // number it gets. With another adapter, look up its name in /dev/serial/by-id/.
 // scripts/setup-linux.sh uses the same name.
@@ -14,3 +15,5 @@ constexpr const char* kCanInterface = "can0";
 
 // The cart motor's address on CAN: M0 on the ODrive.
 constexpr std::uint32_t kMotorNode = 0;
+
+} // namespace config

@@ -40,8 +40,12 @@ int main(int argc, char** argv) {
         const int cycles = argc > 1 ? std::stoi(argv[1]) : 10000;
         if (cycles < 1) throw std::invalid_argument("cycles must be at least 1");
 
-        SerialPort port(kEncoderPort);
-        if (!port.set_low_latency()) std::printf("warning: no low latency mode\n");
+        SerialPort port;
+        if (port.Open(config::kEncoderPort) != SerialStatus::kOk) {
+            std::perror("cannot open the pendulum encoder");
+            return 1;
+        }
+        if (port.SetLowLatency() != SerialStatus::kOk) std::printf("warning: no low latency mode\n");
 
         std::vector<double> wake_late, read_time, finished;
         wake_late.reserve(cycles);
@@ -55,9 +59,16 @@ int main(int argc, char** argv) {
             const auto woke = Clock::now();
 
             std::uint8_t reply[amt21::kReplySize];
-            port.discard_input();  // drops a late reply to an earlier request
-            port.write_byte(amt21::kPositionRequest);
-            const bool received = port.read_exact(reply, sizeof reply, kReadDeadlineMs);
+            // Drop a late reply to an earlier request, and then ask again.
+            if (port.DiscardInput() != SerialStatus::kOk ||
+                port.WriteByte(amt21::kPositionRequest) != SerialStatus::kOk) {
+                throw std::runtime_error("lost contact with the encoder adapter");
+            }
+            const SerialStatus status = port.ReadExact(reply, sizeof reply, kReadDeadlineMs);
+            if (status == SerialStatus::kError) {
+                throw std::runtime_error("lost contact with the encoder adapter");
+            }
+            const bool received = status == SerialStatus::kOk;
             const auto done = Clock::now();
 
             wake_late.push_back(ms(woke - cycle_start));
@@ -66,7 +77,8 @@ int main(int argc, char** argv) {
                 ++missed;
             } else {
                 read_time.push_back(ms(done - woke));
-                if (!amt21::decode(reply[0], reply[1])) ++corrupt;
+                std::uint16_t count = 0;
+                if (amt21::Decode(reply[0], reply[1], count) != amt21::Status::kOk) ++corrupt;
             }
 
             // Keep to the fixed schedule. Skip cycles that have already passed.

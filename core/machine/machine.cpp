@@ -10,7 +10,7 @@ float cart_position(std::int32_t counts, std::int32_t zero) {
 }
 
 float pendulum_angle(std::uint16_t counts, std::uint16_t zero) {
-    return amt21::counts_to_angle(counts, zero, kPendulumSign);
+    return amt21::CountsToAngle(counts, zero, kPendulumSign);
 }
 
 }  // namespace machine

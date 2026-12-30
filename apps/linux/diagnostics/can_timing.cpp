@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
             message.gaps.reserve(static_cast<std::size_t>(seconds * 1000 / message.period_ms * 1.1));
         }
 
-        CanSocket can(kCanInterface);
+        CanSocket can(config::kCanInterface);
         const auto end = Clock::now() + std::chrono::seconds(seconds);
         while (Clock::now() < end) {
             CanFrame frame;
@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
             const auto now = Clock::now();
 
             for (Message& message : messages) {
-                if (frame.id != odrive::can_id(kMotorNode, message.type)) continue;
+                if (frame.id != odrive::can_id(config::kMotorNode, message.type)) continue;
                 if (message.received > 0) {
                     const std::chrono::duration<double, std::milli> gap = now - message.last;
                     message.gaps.push_back(gap.count());

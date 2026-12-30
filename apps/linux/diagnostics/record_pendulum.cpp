@@ -36,8 +36,12 @@ int main(int argc, char** argv) {
         std::FILE* file = std::fopen(argv[1], "wx");
         if (!file) throw std::runtime_error(std::string("cannot create ") + argv[1]);
 
-        SerialPort port(kEncoderPort);
-        if (!port.set_low_latency()) std::printf("warning: no low latency mode\n");
+        SerialPort port;
+        if (port.Open(config::kEncoderPort) != SerialStatus::kOk) {
+            std::perror("cannot open the pendulum encoder");
+            return 1;
+        }
+        if (port.SetLowLatency() != SerialStatus::kOk) std::printf("warning: no low latency mode\n");
         std::printf("recording for %d s\n", seconds);
 
         const int cycles = seconds * 200;
@@ -47,12 +51,20 @@ int main(int argc, char** argv) {
         for (int i = 0; i < cycles; ++i) {
             std::this_thread::sleep_until(start + i * kPeriod);
             std::uint8_t reply[amt21::kReplySize];
-            port.discard_input();  // drops a late reply to an earlier request
             const auto asked = Clock::now();
-            port.write_byte(amt21::kPositionRequest);
-            if (!port.read_exact(reply, sizeof reply, kReadDeadlineMs)) continue;
-            if (const auto count = amt21::decode(reply[0], reply[1])) {
-                samples.push_back({std::chrono::duration<double>(asked - start).count(), *count});
+            // Drop a late reply to an earlier request, and then ask again.
+            if (port.DiscardInput() != SerialStatus::kOk ||
+                port.WriteByte(amt21::kPositionRequest) != SerialStatus::kOk) {
+                throw std::runtime_error("lost contact with the encoder adapter");
+            }
+            const SerialStatus status = port.ReadExact(reply, sizeof reply, kReadDeadlineMs);
+            if (status == SerialStatus::kError) {
+                throw std::runtime_error("lost contact with the encoder adapter");
+            }
+            if (status == SerialStatus::kTimeout) continue;
+            std::uint16_t count = 0;
+            if (amt21::Decode(reply[0], reply[1], count) == amt21::Status::kOk) {
+                samples.push_back({std::chrono::duration<double>(asked - start).count(), count});
             }
         }
 
