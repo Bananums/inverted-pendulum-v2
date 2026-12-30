@@ -1,6 +1,7 @@
 // AMT21 pendulum encoder: what the bytes mean.
 // Shared by the PC and the ESP32, so no serial port, clock or OS code in here.
-#pragma once
+#ifndef CORE_PENDULUM_ENCODER_AMT21_HPP_
+#define CORE_PENDULUM_ENCODER_AMT21_HPP_
 
 #include <cstdint>
 
@@ -25,3 +26,5 @@ enum class [[nodiscard]] Status {
 float CountsToAngle(std::uint16_t counts, std::uint16_t zero, int sign);
 
 }  // namespace amt21
+
+#endif  // CORE_PENDULUM_ENCODER_AMT21_HPP_

@@ -1,5 +1,6 @@
 // Serial port on Linux: moves bytes, and knows nothing about the encoder.
-#pragma once
+#ifndef PLATFORM_LINUX_SERIAL_PORT_HPP_
+#define PLATFORM_LINUX_SERIAL_PORT_HPP_
 
 #include <cstddef>
 #include <cstdint>
@@ -37,3 +38,5 @@ public:
 private:
     int fd_ = -1;  // Linux's number for the open port, -1 when it is not open
 };
+
+#endif  // PLATFORM_LINUX_SERIAL_PORT_HPP_

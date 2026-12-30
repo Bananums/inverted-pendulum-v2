@@ -3,7 +3,8 @@
 //
 // Seen from the front, with the motor to the left: the cart is positive to the right, and
 // the pendulum is positive counter-clockwise. Hanging still is 0.
-#pragma once
+#ifndef CORE_MACHINE_MACHINE_HPP_
+#define CORE_MACHINE_MACHINE_HPP_
 
 #include <cstdint>
 
@@ -21,3 +22,5 @@ float cart_position(std::int32_t counts, std::int32_t zero);
 float pendulum_angle(std::uint16_t counts, std::uint16_t zero);
 
 }  // namespace machine
+
+#endif  // CORE_MACHINE_MACHINE_HPP_

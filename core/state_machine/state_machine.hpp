@@ -2,7 +2,8 @@
 //
 // It only sees readings and the time, and does not know about CAN, serial ports or clocks. It can
 // therefore be tested without the machine. The motor is not turned on yet.
-#pragma once
+#ifndef CORE_STATE_MACHINE_STATE_MACHINE_HPP_
+#define CORE_STATE_MACHINE_STATE_MACHINE_HPP_
 
 #include <cstdint>
 #include <optional>
@@ -77,3 +78,5 @@ private:
 
 const char* name(State state);
 const char* explain(Fault fault);
+
+#endif  // CORE_STATE_MACHINE_STATE_MACHINE_HPP_

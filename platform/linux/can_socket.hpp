@@ -1,5 +1,6 @@
 // CAN on Linux: moves messages, and knows nothing about the ODrive.
-#pragma once
+#ifndef PLATFORM_LINUX_CAN_SOCKET_HPP_
+#define PLATFORM_LINUX_CAN_SOCKET_HPP_
 
 #include <string>
 
@@ -25,3 +26,5 @@ public:
 private:
     int fd_;
 };
+
+#endif  // PLATFORM_LINUX_CAN_SOCKET_HPP_

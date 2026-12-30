@@ -1,5 +1,6 @@
 // How this PC is connected to the machine.
-#pragma once
+#ifndef APPS_LINUX_CONFIG_CONNECTIONS_HPP_
+#define APPS_LINUX_CONFIG_CONNECTIONS_HPP_
 
 #include <cstdint>
 
@@ -17,3 +18,5 @@ constexpr const char* kCanInterface = "can0";
 constexpr std::uint32_t kMotorNode = 0;
 
 } // namespace config
+
+#endif  // APPS_LINUX_CONFIG_CONNECTIONS_HPP_

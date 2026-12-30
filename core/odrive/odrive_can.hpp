@@ -1,6 +1,7 @@
 // ODrive over CAN: what the messages mean, for firmware 0.5.6.
 // Shared by the PC and the ESP32.
-#pragma once
+#ifndef CORE_ODRIVE_ODRIVE_CAN_HPP_
+#define CORE_ODRIVE_ODRIVE_CAN_HPP_
 
 #include <cstdint>
 #include <optional>
@@ -49,3 +50,5 @@ CanFrame encode_torque(std::uint32_t node, float torque_nm);  // only used when 
 float counts_to_turns(std::int32_t counts);
 
 }  // namespace odrive
+
+#endif  // CORE_ODRIVE_ODRIVE_CAN_HPP_
