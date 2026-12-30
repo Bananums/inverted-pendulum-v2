@@ -352,6 +352,6 @@ pendulum.
 The motor supply must be off, and the pendulum must be able to swing freely:
 
 ```bash
-./bazel-bin/apps/linux/record_pendulum data/pendulum/<name>.csv
+./bazel-bin/apps/linux/diagnostics/record_pendulum data/pendulum/<name>.csv
 venv/bin/python analysis/pendulum.py data/pendulum/<name>.csv
 ```

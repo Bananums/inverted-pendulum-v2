@@ -7,9 +7,10 @@
 # sends its readings over CAN.
 set -euo pipefail
 
-# Same name as kEncoderPort in apps/linux/encoder_port.hpp
+# Same name as kEncoderPort in apps/linux/config/connections.hpp
 pendulum_encoder=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AB0OHKSV-if00-port0
 
+# Same name as kCanInterface in apps/linux/config/connections.hpp
 can=can0
 can_bitrate=1000000    # same as baud_rate in tools/odrive/configure.py
 

@@ -56,4 +56,4 @@ The camera should have its own controller going directly to the cpu.
 
 - core/state_machine
 - core/machine
-- apps/linux/control_loop.cpp
+- apps/linux/pole_cart/main.cpp

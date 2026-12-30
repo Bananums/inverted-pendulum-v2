@@ -71,7 +71,7 @@ with [all devices](#all-devices-together) at the end of this chapter.
 The test can be repeated with:
 
 ```bash
-bazel run //apps/linux:encoder_timing
+bazel run //apps/linux/diagnostics:encoder_timing
 ```
 
 ## CAN adapter
@@ -138,7 +138,7 @@ This variation does not add up over time, since the average interval stays the s
 The test can be repeated with:
 
 ```bash
-bazel run //apps/linux:can_timing
+bazel run //apps/linux/diagnostics:can_timing
 ```
 
 ## All devices together

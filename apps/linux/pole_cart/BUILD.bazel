@@ -1,0 +1,17 @@
+# The program that runs the machine.
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+cc_binary(
+    name = "pole_cart",
+    srcs = ["main.cpp"],
+    deps = [
+        "//apps/linux/config:connections",
+        "//core/can:can_frame",
+        "//core/machine",
+        "//core/odrive:odrive_can",
+        "//core/pendulum_encoder:amt21",
+        "//core/state_machine",
+        "//platform/linux:can_socket",
+        "//platform/linux:serial_port",
+    ],
+)

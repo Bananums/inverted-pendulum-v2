@@ -3,7 +3,7 @@
 //
 // The cart position is 0 where the cart stands when the program starts.
 //
-// Usage: control_loop
+// Usage: pole_cart
 
 #include <chrono>
 #include <cstdint>
@@ -12,7 +12,7 @@
 #include <optional>
 #include <thread>
 
-#include "apps/linux/encoder_port.hpp"
+#include "apps/linux/config/connections.hpp"
 #include "core/can/can_frame.hpp"
 #include "core/machine/machine.hpp"
 #include "core/odrive/odrive_can.hpp"
@@ -26,7 +26,6 @@ using Clock = std::chrono::steady_clock;
 constexpr std::chrono::milliseconds kPeriod(5);  // 200 Hz
 constexpr int kReadDeadlineMs = 3;
 constexpr int kPrintEvery = 20;           // cycles, ten times per second
-constexpr std::uint32_t kMotorNode = 0;   // M0 on the ODrive
 
 // Asks the pendulum encoder for its count. Returns nothing if there is no valid reply in time.
 static std::optional<std::uint16_t> read_pendulum(SerialPort& port) {
@@ -58,7 +57,7 @@ int main() {
     try {
         SerialPort port(kEncoderPort);
         if (!port.set_low_latency()) std::printf("warning: no low latency mode\n");
-        CanSocket can("can0");
+        CanSocket can(kCanInterface);
 
         const auto start = Clock::now();
         const auto seconds = [&] { return std::chrono::duration<double>(Clock::now() - start).count(); };

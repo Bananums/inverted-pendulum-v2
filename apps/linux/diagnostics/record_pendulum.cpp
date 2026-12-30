@@ -12,7 +12,7 @@
 #include <thread>
 #include <vector>
 
-#include "apps/linux/encoder_port.hpp"
+#include "apps/linux/config/connections.hpp"
 #include "core/pendulum_encoder/amt21.hpp"
 #include "platform/linux/serial_port.hpp"
 

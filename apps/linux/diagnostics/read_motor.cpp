@@ -7,16 +7,15 @@
 #include <cstdio>
 #include <exception>
 
+#include "apps/linux/config/connections.hpp"
 #include "core/can/can_frame.hpp"
 #include "core/odrive/odrive_can.hpp"
 #include "platform/linux/can_socket.hpp"
 
-constexpr std::uint32_t kMotorNode = 0;  // M0 on the ODrive
-
 int main() {
     using Clock = std::chrono::steady_clock;
     try {
-        CanSocket can("can0");
+        CanSocket can(kCanInterface);
         auto next_print = Clock::now();
         while (true) {
             // Linux only: wait for the next message.

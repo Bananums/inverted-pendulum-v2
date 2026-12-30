@@ -1,7 +1,7 @@
 // Prints the pendulum angle ten times per second. Stop with Ctrl+C.
 //
 // Usage: read_encoder [port] [zero]
-//   port  serial port, default kEncoderPort in encoder_port.hpp
+//   port  serial port, default kEncoderPort in config/connections.hpp
 //   zero  the count that should read as 0 degrees, default 0
 
 #include <chrono>
@@ -12,7 +12,7 @@
 #include <string>
 #include <thread>
 
-#include "apps/linux/encoder_port.hpp"
+#include "apps/linux/config/connections.hpp"
 #include "core/pendulum_encoder/amt21.hpp"
 #include "platform/linux/serial_port.hpp"
 

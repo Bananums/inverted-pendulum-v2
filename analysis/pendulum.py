@@ -7,7 +7,7 @@ changed until the two swings match:
         -m g l sin(angle) - viscous x speed - dry x direction - air x speed^2 x direction
 
 Mass and balance point are weighed and measured, the rest comes from the swing. The data comes
-from apps/linux/record_pendulum, with the cart held still.
+from apps/linux/diagnostics/record_pendulum, with the cart held still.
 
 Usage: venv/bin/python analysis/pendulum.py [data file]    (the newest file if left out)
 """

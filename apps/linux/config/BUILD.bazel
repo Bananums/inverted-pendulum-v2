@@ -1,0 +1,8 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# How this PC is connected to the machine.
+cc_library(
+    name = "connections",
+    hdrs = ["connections.hpp"],
+    visibility = ["//apps/linux:__subpackages__"],
+)

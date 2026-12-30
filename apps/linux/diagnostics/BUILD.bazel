@@ -1,12 +1,11 @@
+# Small programs that check or measure one part of the machine at a time.
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 
 cc_binary(
     name = "read_encoder",
-    srcs = [
-        "encoder_port.hpp",
-        "read_encoder.cpp",
-    ],
+    srcs = ["read_encoder.cpp"],
     deps = [
+        "//apps/linux/config:connections",
         "//core/pendulum_encoder:amt21",
         "//platform/linux:serial_port",
     ],
@@ -14,11 +13,9 @@ cc_binary(
 
 cc_binary(
     name = "encoder_timing",
-    srcs = [
-        "encoder_port.hpp",
-        "encoder_timing.cpp",
-    ],
+    srcs = ["encoder_timing.cpp"],
     deps = [
+        "//apps/linux/config:connections",
         "//core/pendulum_encoder:amt21",
         "//platform/linux:serial_port",
     ],
@@ -28,6 +25,7 @@ cc_binary(
     name = "read_motor",
     srcs = ["read_motor.cpp"],
     deps = [
+        "//apps/linux/config:connections",
         "//core/can:can_frame",
         "//core/odrive:odrive_can",
         "//platform/linux:can_socket",
@@ -38,6 +36,7 @@ cc_binary(
     name = "can_timing",
     srcs = ["can_timing.cpp"],
     deps = [
+        "//apps/linux/config:connections",
         "//core/can:can_frame",
         "//core/odrive:odrive_can",
         "//platform/linux:can_socket",
@@ -46,29 +45,10 @@ cc_binary(
 
 cc_binary(
     name = "record_pendulum",
-    srcs = [
-        "encoder_port.hpp",
-        "record_pendulum.cpp",
-    ],
+    srcs = ["record_pendulum.cpp"],
     deps = [
+        "//apps/linux/config:connections",
         "//core/pendulum_encoder:amt21",
-        "//platform/linux:serial_port",
-    ],
-)
-
-cc_binary(
-    name = "control_loop",
-    srcs = [
-        "control_loop.cpp",
-        "encoder_port.hpp",
-    ],
-    deps = [
-        "//core/can:can_frame",
-        "//core/machine",
-        "//core/odrive:odrive_can",
-        "//core/pendulum_encoder:amt21",
-        "//core/state_machine",
-        "//platform/linux:can_socket",
         "//platform/linux:serial_port",
     ],
 )

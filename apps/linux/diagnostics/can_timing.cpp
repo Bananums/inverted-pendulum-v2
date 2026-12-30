@@ -12,13 +12,12 @@
 #include <string>
 #include <vector>
 
+#include "apps/linux/config/connections.hpp"
 #include "core/can/can_frame.hpp"
 #include "core/odrive/odrive_can.hpp"
 #include "platform/linux/can_socket.hpp"
 
 using Clock = std::chrono::steady_clock;
-
-constexpr std::uint32_t kMotorNode = 0;  // M0 on the ODrive
 
 struct Message {
     const char* name;
@@ -50,7 +49,7 @@ int main(int argc, char** argv) {
             message.gaps.reserve(static_cast<std::size_t>(seconds * 1000 / message.period_ms * 1.1));
         }
 
-        CanSocket can("can0");
+        CanSocket can(kCanInterface);
         const auto end = Clock::now() + std::chrono::seconds(seconds);
         while (Clock::now() < end) {
             CanFrame frame;

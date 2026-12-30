@@ -104,5 +104,5 @@ checked so far:
 The program is started with:
 
 ```bash
-bazel run //apps/linux:control_loop
+bazel run //apps/linux/pole_cart
 ```
