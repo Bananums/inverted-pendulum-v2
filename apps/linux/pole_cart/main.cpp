@@ -33,8 +33,20 @@ int main() {
         return 1;
     }
 
-    std::chrono::time_point next_cycle = std::chrono::steady_clock::now();
-    int16_t exit_code = EXIT_SUCCESS;
+    if(pole_cart.WaitForReadings() != PoleCart::Status::kOk){
+        std::cout << "Failed to get initial readings" << std::endl;
+        return 1;
+    }
+
+    // WaitForReadings has just emptied the CAN queue, so give new messages time to arrive.
+    //
+    // WaitForReadings done     first RunOnce        second RunOnce
+    //         |------- 5 ms ---------|------- 5 ms --------|
+    //        now              now + kPeriod        now + 2 x kPeriod
+    std::chrono::time_point next_cycle = std::chrono::steady_clock::now() + kPeriod;
+    std::this_thread::sleep_until(next_cycle);
+
+    int exit_code = EXIT_SUCCESS;
 
     while (signalhandler::KeepRunning()){
         const std::chrono::time_point start = std::chrono::steady_clock::now();
