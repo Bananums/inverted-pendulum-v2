@@ -49,11 +49,20 @@ int main(int argc, char** argv) {
             message.gaps.reserve(static_cast<std::size_t>(seconds * 1000 / message.period_ms * 1.1));
         }
 
-        CanSocket can(config::kCanInterface);
+        CanSocket can;
+        if (can.Open(config::kCanInterface) != CanSocket::CanStatus::kOk) {
+            std::perror("cannot open CAN");
+            return 1;
+        }
         const auto end = Clock::now() + std::chrono::seconds(seconds);
         while (Clock::now() < end) {
             CanFrame frame;
-            if (!can.read(frame, 100)) continue;
+            const CanSocket::CanStatus status = can.Read(frame, 100);
+            if (status == CanSocket::CanStatus::kError) {
+                std::perror("lost contact with CAN");
+                return 1;
+            }
+            if (status == CanSocket::CanStatus::kTimeout) continue;
             const auto now = Clock::now();
 
             for (Message& message : messages) {

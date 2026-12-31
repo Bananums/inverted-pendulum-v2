@@ -15,12 +15,21 @@
 int main() {
     using Clock = std::chrono::steady_clock;
     try {
-        CanSocket can(config::kCanInterface);
+        CanSocket can;
+        if (can.Open(config::kCanInterface) != CanSocket::CanStatus::kOk) {
+            std::perror("cannot open CAN");
+            return 1;
+        }
         auto next_print = Clock::now();
         while (true) {
             // Linux only: wait for the next message.
             CanFrame frame;
-            if (!can.read(frame, 1000)) {
+            const CanSocket::CanStatus status = can.Read(frame, 1000);
+            if (status == CanSocket::CanStatus::kError) {
+                std::perror("lost contact with CAN");
+                return 1;
+            }
+            if (status == CanSocket::CanStatus::kTimeout) {
                 std::printf("no messages\n");
                 std::fflush(stdout);
                 continue;
