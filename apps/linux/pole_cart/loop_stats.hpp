@@ -2,7 +2,7 @@
 #define APPS_LINUX_POLE_CART_LOOP_STATS_HPP_
 
 #include <cstdint>
-#include <iostream>
+#include <cstdio>
 
 class LoopStats {
 
@@ -35,10 +35,9 @@ public:
 
     // The numbers are since the program started. Call Add() at least once first.
     void Print() const {
-        std::cout << "cycles: " << cycles_
-                  << " - work avg: " << work_sum_ms_ / cycles_ << " ms, max: " << work_max_ms_
-                  << " ms - late avg: " << late_sum_ms_ / cycles_ << " ms, max: " << late_max_ms_
-                  << " ms - overruns: " << overruns_ << std::endl;
+        std::printf("cycles: %u - work avg: %.2f ms, max: %.2f ms - late avg: %.2f ms, max: %.2f ms - overruns: %u\n",
+                    cycles_, work_sum_ms_ / cycles_, work_max_ms_,
+                    late_sum_ms_ / cycles_, late_max_ms_, overruns_);
     }
 
 private:

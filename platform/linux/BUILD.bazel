@@ -16,3 +16,11 @@ cc_library(
     visibility = ["//apps/linux:__subpackages__"],
     deps = ["//core/can:can_frame"],
 )
+
+# Notices when Linux asks the program to stop. Only the Linux apps may use it.
+cc_library(
+    name = "signals",
+    srcs = ["signals.cpp"],
+    hdrs = ["signals.hpp"],
+    visibility = ["//apps/linux:__subpackages__"],
+)

@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <thread>
 
+#include "platform/linux/signals.hpp"
 #include "apps/linux/pole_cart/pole_cart.hpp"
 #include "apps/linux/pole_cart/loop_stats.hpp"
 
@@ -20,6 +21,10 @@ static double ToMs(const std::chrono::duration<double, std::milli>& duration){
 }
 
 int main() {
+    if(!signalhandler::RegisterSignals()){
+        return EXIT_FAILURE;
+    }
+
     PoleCart pole_cart;
     LoopStats loop_stats;
 
@@ -30,7 +35,7 @@ int main() {
 
     std::chrono::time_point next_cycle = std::chrono::steady_clock::now();
 
-    for (;;){
+    while (signalhandler::KeepRunning()){
         const std::chrono::time_point start = std::chrono::steady_clock::now();
 
         if(pole_cart.RunOnce() != PoleCart::Status::kOk) {
@@ -61,6 +66,9 @@ int main() {
 
         std::this_thread::sleep_until(next_cycle);
     }
+
+    std::cout << "Detected app stop" << std::endl;
+    //TODO do shutdown/close down
 
     return 0;
 }
