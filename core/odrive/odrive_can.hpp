@@ -4,7 +4,6 @@
 #define CORE_ODRIVE_ODRIVE_CAN_HPP_
 
 #include <cstdint>
-#include <optional>
 
 #include "core/can/can_frame.hpp"
 
@@ -24,14 +23,19 @@ constexpr std::uint32_t kClearErrors = 0x18;       // to the ODrive
 // Error bits in the heartbeat
 constexpr std::uint32_t kWatchdogError = 0x800;    // no message for too long
 
+enum class [[nodiscard]] Status {
+    kOk,
+    kOtherMessage,  // not this type of message, or from another node. Happens all the time
+};
+
 // The CAN ID is the node ID followed by the message type.
-constexpr std::uint32_t can_id(std::uint32_t node, std::uint32_t type) {
+constexpr std::uint32_t CanId(std::uint32_t node, std::uint32_t type) {
     return (node << 5) | type;
 }
 
-// Returns the motor position in counts, which is 0 when the ODrive starts.
-// Returns nothing if this is another message, or from another node.
-std::optional<std::int32_t> decode_encoder_count(const CanFrame& frame, std::uint32_t node);
+// Gives the motor position in counts, which is 0 when the ODrive starts.
+// `count` is only changed when the result is kOk.
+Status DecodeEncoderCount(const CanFrame& frame, std::uint32_t node, std::int32_t& count);
 
 // The ODrive's own state and errors. An error of 0 means that all is well.
 struct Heartbeat {
@@ -40,14 +44,14 @@ struct Heartbeat {
     bool part_error = false;      // error in the motor, the encoder or the controller part
 };
 
-// Returns nothing if this is another message, or from another node.
-std::optional<Heartbeat> decode_heartbeat(const CanFrame& frame, std::uint32_t node);
+// `heartbeat` is only changed when the result is kOk.
+Status DecodeHeartbeat(const CanFrame& frame, std::uint32_t node, Heartbeat& heartbeat);
 
 // Messages to the ODrive. Any message to a node also feeds its watchdog.
-CanFrame encode_clear_errors(std::uint32_t node);
-CanFrame encode_torque(std::uint32_t node, float torque_nm);  // only used when the motor is on
+CanFrame EncodeClearErrors(std::uint32_t node);
+CanFrame EncodeTorque(std::uint32_t node, float torque_nm);  // only used when the motor is on
 
-float counts_to_turns(std::int32_t counts);
+float CountsToTurns(std::int32_t counts);
 
 }  // namespace odrive
 

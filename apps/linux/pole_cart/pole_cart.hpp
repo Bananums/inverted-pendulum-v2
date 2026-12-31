@@ -36,6 +36,7 @@ public:
 private:
   std::uint16_t pendulum_count_{};
   std::int32_t motor_count_{};
+  odrive::Heartbeat heartbeat_{};  // the newest one, up to 20 ms old
   SerialPort port_{};
   CanSocket can_{};
 

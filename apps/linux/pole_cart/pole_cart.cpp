@@ -52,8 +52,12 @@ static ReadStatus ReadPendulum(SerialPort &port, std::uint16_t &count, const std
     return ReadStatus::kOk;
 }
 
-static ReadStatus ReadOdrive(CanSocket &can, std::int32_t &motor_count, const int16_t& max_frames_per_cycle) {
+// Empties the CAN queue and keeps the newest position and heartbeat. Gives kTimeout if there was no
+// new position. The heartbeat only comes every 20 ms, so most cycles do not have one.
+static ReadStatus ReadOdrive(CanSocket &can, std::int32_t &motor_count, odrive::Heartbeat &heartbeat,
+                             int max_frames_per_cycle) {
     ReadStatus result = ReadStatus::kTimeout;  // until a position arrives
+    bool error_seen = false;
 
     CanFrame frame;
     for (int i = 0; i < max_frames_per_cycle; ++i) {
@@ -61,10 +65,15 @@ static ReadStatus ReadOdrive(CanSocket &can, std::int32_t &motor_count, const in
         if (status == CanSocket::CanStatus::kTimeout) break;     // the queue is empty
         if (status != CanSocket::CanStatus::kOk) return ReadStatus::kError;
 
-        const auto count = odrive::decode_encoder_count(frame, config::kMotorNode);
-        if (count) {
-            motor_count = *count;
+        if (odrive::DecodeEncoderCount(frame, config::kMotorNode, motor_count) == odrive::Status::kOk) {
             result = ReadStatus::kOk;
+            continue;
+        }
+
+        // Keep an error, even if a later heartbeat in the same cycle has none.
+        if (!error_seen &&
+            odrive::DecodeHeartbeat(frame, config::kMotorNode, heartbeat) == odrive::Status::kOk) {
+            error_seen = heartbeat.axis_error != 0 || heartbeat.part_error;
         }
     }
     return result;
@@ -87,7 +96,7 @@ PoleCart::Status PoleCart::Configure(){
 PoleCart::Status PoleCart::WaitForReadings() {
     for (int i = 0; i < kMaxStartupTries; ++i) {
         const ReadStatus pendulum_status = ReadPendulum(port_, pendulum_count_, kReadDeadlineMs);
-        const ReadStatus motor_status = ReadOdrive(can_, motor_count_, kMaxFramesPerCycle);
+        const ReadStatus motor_status = ReadOdrive(can_, motor_count_, heartbeat_, kMaxFramesPerCycle);
 
         if (pendulum_status == ReadStatus::kError || motor_status == ReadStatus::kError) {
             std::perror("Lost contact while starting");
@@ -106,7 +115,7 @@ PoleCart::Status PoleCart::RunOnce() {
     ReadStatus pendulum_status = ReadPendulum(port_, pendulum_count_, kReadDeadlineMs);
     //std::cout << "Count is: " << pendulum_count_ << ". Count as angle: " << amt21::CountsToAngle(pendulum_count_, machine::kPendulumZero, -1) << std::endl;
         
-    const ReadStatus motor_status = ReadOdrive(can_, motor_count_, kMaxFramesPerCycle);
+    const ReadStatus motor_status = ReadOdrive(can_, motor_count_, heartbeat_, kMaxFramesPerCycle);
 
 
     if(pendulum_status == ReadStatus::kTimeout){
@@ -124,8 +133,9 @@ PoleCart::Status PoleCart::RunOnce() {
     ++cycles_since_print_;
     if (cycles_since_print_ >= kPrintEvery) {
     cycles_since_print_ = 0;
-    std::printf("pendulum: %u  motor: %d  timeouts: %u / %u\n",
-                pendulum_count_, motor_count_, timeout_count_, motor_timeout_count_);
+    std::printf("pendulum: %u  motor: %d  state: %u  error: 0x%x  part error: %s  timeouts: %u / %u\n",
+                pendulum_count_, motor_count_, heartbeat_.axis_state, heartbeat_.axis_error,
+                heartbeat_.part_error ? "yes" : "no", timeout_count_, motor_timeout_count_);
     }
 
     return Status::kOk;

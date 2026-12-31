@@ -36,13 +36,15 @@ int main() {
             }
 
             // Shared code: work out what it means. Other messages are skipped.
-            const auto counts = odrive::decode_encoder_count(frame, config::kMotorNode);
-            if (!counts) continue;
+            std::int32_t count = 0;
+            if (odrive::DecodeEncoderCount(frame, config::kMotorNode, count) != odrive::Status::kOk) {
+                continue;
+            }
 
             // The position arrives every 2 ms, which is too fast to read.
             if (Clock::now() < next_print) continue;
             next_print = Clock::now() + std::chrono::milliseconds(100);
-            std::printf("counts %7d   turns %8.3f\n", *counts, odrive::counts_to_turns(*counts));
+            std::printf("counts %7d   turns %8.3f\n", count, odrive::CountsToTurns(count));
             std::fflush(stdout);
         }
     } catch (const std::exception& error) {

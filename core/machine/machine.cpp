@@ -6,7 +6,7 @@
 namespace machine {
 
 float cart_position(std::int32_t counts, std::int32_t zero) {
-    return kCartSign * odrive::counts_to_turns(counts - zero) * kMetresPerTurn;
+    return kCartSign * odrive::CountsToTurns(counts - zero) * kMetresPerTurn;
 }
 
 float pendulum_angle(std::uint16_t counts, std::uint16_t zero) {
