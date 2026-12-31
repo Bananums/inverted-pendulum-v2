@@ -34,6 +34,7 @@ int main() {
     }
 
     std::chrono::time_point next_cycle = std::chrono::steady_clock::now();
+    int16_t exit_code = EXIT_SUCCESS;
 
     while (signalhandler::KeepRunning()){
         const std::chrono::time_point start = std::chrono::steady_clock::now();
@@ -43,7 +44,9 @@ int main() {
             // 1. Read the sensors
             // 2. command = state_machine_.Update(time, readings);
             // 3. Send the command to the motor
-            return 1;
+            std::cout << "Stopping because of an error" << std::endl;
+            exit_code = EXIT_FAILURE;
+            break;
         }
 
         const std::chrono::time_point end = std::chrono::steady_clock::now();
@@ -67,8 +70,8 @@ int main() {
         std::this_thread::sleep_until(next_cycle);
     }
 
-    std::cout << "Detected app stop" << std::endl;
+    std::cout << "Shutting down..." << std::endl;
     //TODO do shutdown/close down
-
-    return 0;
+    loop_stats.Print();
+    return exit_code;
 }
