@@ -12,6 +12,7 @@
 #include "apps/linux/config/connections.hpp"
 #include "platform/linux/serial_port.hpp"
 #include "core/pendulum_encoder/amt21.hpp"
+#include "core/machine/machine.hpp"
 
 class PoleCart {
 
@@ -34,10 +35,11 @@ private:
   SerialPort port_{};
   std::uint32_t timeout_count_{};
   std::uint32_t error_count_{};
+  int readings_since_print_{};
 
   //constexpr std::chrono::milliseconds kPeriod(5);  // 200 Hz
   static constexpr int kReadDeadlineMs = 3;
-  static constexpr int kPrintEvery = 20;           // cycles, ten times per second
+  static constexpr int kPrintEvery = 200;          // good readings, once per second
 
 };
 

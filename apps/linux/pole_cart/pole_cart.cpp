@@ -1,5 +1,6 @@
 #include "apps/linux/pole_cart/pole_cart.hpp"
 
+
 enum class [[nodiscard]] ReadStatus {
     kOk,
     kError, // general error
@@ -63,7 +64,11 @@ PoleCart::Status PoleCart::Configure(){
 PoleCart::Status PoleCart::RunOnce() {
     ReadStatus read_status = ReadPendulum(port_, count_, kReadDeadlineMs);
     if(read_status == ReadStatus::kOk){
-        std::cout << "Count is: " << count_ << ". Count as angle: " << amt21::CountsToAngle(count_, 1147, -1) << std::endl;
+        ++readings_since_print_;
+        if(readings_since_print_ >= kPrintEvery){
+            readings_since_print_ = 0;
+            std::cout << "Count is: " << count_ << ". Count as angle: " << amt21::CountsToAngle(count_, machine::kPendulumZero, -1) << std::endl;
+        }
         return Status::kOk;
     }
 

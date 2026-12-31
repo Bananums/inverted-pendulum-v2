@@ -6,23 +6,60 @@
 // Usage: pole_cart
 
 #include <chrono>
+#include <cstdint>
 #include <thread>
 
 #include "apps/linux/pole_cart/pole_cart.hpp"
+#include "apps/linux/pole_cart/loop_stats.hpp"
+
+constexpr std::chrono::milliseconds kPeriod(5);  // 200 Hz
+constexpr std::uint32_t kPrintEvery = 200;       // cycles, once per second
+
+static double ToMs(const std::chrono::duration<double, std::milli>& duration){
+  return duration.count();
+}
 
 int main() {
     PoleCart pole_cart;
+    LoopStats loop_stats;
 
     if (pole_cart.Configure() != PoleCart::Status::kOk){
         //TODO handle more errors
         return 1;
     }
 
-    while (pole_cart.RunOnce() == PoleCart::Status::kOk){
-        // 1. Read the sensors
-        // 2. command = state_machine_.Update(time, readings);
-        // 3. Send the command to the motor
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::chrono::time_point next_cycle = std::chrono::steady_clock::now();
+
+    for (;;){
+        const std::chrono::time_point start = std::chrono::steady_clock::now();
+
+        if(pole_cart.RunOnce() != PoleCart::Status::kOk) {
+            // RunOnce does the following (will do atm)
+            // 1. Read the sensors
+            // 2. command = state_machine_.Update(time, readings);
+            // 3. Send the command to the motor
+            return 1;
+        }
+
+        const std::chrono::time_point end = std::chrono::steady_clock::now();
+
+        const std::chrono::duration work = end - start;
+        const std::chrono::duration late = start - next_cycle;
+        
+        loop_stats.Add(ToMs(late), ToMs(work));
+
+        next_cycle += kPeriod;
+
+        if(end > next_cycle) {
+            loop_stats.AddOverrun();
+            next_cycle = end; //// start again from here, do not rush to catch up
+        }
+
+        if(loop_stats.Cycles() % kPrintEvery == 0) {
+            loop_stats.Print();
+        }
+
+        std::this_thread::sleep_until(next_cycle);
     }
 
     return 0;

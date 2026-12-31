@@ -3,7 +3,7 @@ load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 
 cc_binary(
     name = "pole_cart",
-    srcs = ["main.cpp", "pole_cart.cpp", "pole_cart.hpp"],
+    srcs = ["main.cpp", "pole_cart.cpp", "pole_cart.hpp", "loop_stats.hpp"],
     deps = [
         "//apps/linux/config:connections",
         "//core/can:can_frame",
